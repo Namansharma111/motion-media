@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import { BrandLogo } from "./BrandLogo";
-import { ArrowUp, Camera, Video, Share2, Globe, Mail, MapPin, Clock, Phone, MessageCircle } from "lucide-react";
+import { ArrowUp, Camera, Video, Share2, Globe, Mail, MapPin, Clock, Phone } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export const Footer: React.FC = () => {
   const [timeStr, setTimeStr] = useState("");
@@ -29,7 +30,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#05060A] text-slate-400 border-t border-slate-800/80 pt-16 pb-12 relative overflow-hidden font-sans">
+    <footer id="contact" className="bg-[#05060A] text-slate-400 border-t border-slate-800/80 pt-16 pb-12 relative overflow-hidden font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Footer Grid */}
@@ -39,7 +40,7 @@ export const Footer: React.FC = () => {
           <div className="md:col-span-5 space-y-4">
             <BrandLogo size={52} />
             <p className="text-slate-400 text-sm max-w-sm font-light leading-relaxed">
-              MOTION MEDIA is a premier visual agency specializing in Video Production, Product Photography, Podcast Production, YouTube Content, Brand & Corporate Films, and Creative Direction.
+              MOTION MEDIA is a premier visual agency specializing in Video Production, Doctors Personal Branding, Commercial Shoots, YouTube Management, and Meta Ads.
             </p>
 
             <div className="flex items-center gap-2 text-xs font-mono text-slate-300 pt-2">
@@ -54,9 +55,10 @@ export const Footer: React.FC = () => {
               STUDIO NAVIGATION
             </h4>
             <ul className="space-y-2 text-sm">
-              <li><a href="#work" className="hover:text-[#EE1C25] transition-colors">Selected Work Showcase</a></li>
+              <li><a href="#home" className="hover:text-[#EE1C25] transition-colors">Home</a></li>
+              <li><a href="#about" className="hover:text-[#EE1C25] transition-colors">About Studio</a></li>
               <li><a href="#services" className="hover:text-[#EE1C25] transition-colors">Our Services</a></li>
-              <li><a href="#calculator" className="hover:text-[#EE1C25] transition-colors">Instant Project Calculator</a></li>
+              <li><a href="#featured-showcase" className="hover:text-[#EE1C25] transition-colors">Crafted Productions</a></li>
               <li><a href="#faq" className="hover:text-[#EE1C25] transition-colors">Frequently Asked Questions</a></li>
             </ul>
           </div>
@@ -69,19 +71,19 @@ export const Footer: React.FC = () => {
             <div className="space-y-3 text-sm">
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#EE1C25]" />
-                <a href="tel:+919358997828" className="hover:text-white transition-colors font-medium">
-                  +91 93589 97828 (Call)
+                <a href="tel:+919131062965" className="hover:text-white transition-colors font-medium">
+                  +91 91310 62965 (Call)
                 </a>
               </div>
               <div className="flex items-center gap-2">
-                <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
                 <a
-                  href="https://wa.me/919358997828"
+                  href="https://wa.me/919131062965"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#25D366] transition-colors font-medium"
                 >
-                  +91 93589 97828 (WhatsApp)
+                  +91 91310 62965 (WhatsApp)
                 </a>
               </div>
               <div className="flex items-center gap-2">

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
-import { Play, ArrowRight, Stethoscope, Video, Flame, Mic, Sparkles, Check } from "lucide-react";
+import { Play, ArrowRight, Stethoscope, Video, Sparkles, Check, MapPin, Share2, Zap } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -19,94 +19,112 @@ const projectPreviews = [
 
 const motionProjects = [
     {
-        id: "doctor-branding",
-        title: "CLINICAL AUTHORITY & MEDICAL REELS",
-        client: "Dr. Aryan Mehta · Ortho Clinic",
-        category: "DOCTORS BRANDING",
-        categoryIcon: Stethoscope,
-        metric: "4.2x Inquiries",
-        reach: "18M+ Reach",
+        id: "youtube-management",
+        title: "YOUTUBE MANAGEMENT",
+        client: "Long-Form & Shorts Scaling",
+        category: "YOUTUBE MANAGEMENT",
+        categoryIcon: Video,
+        metric: "10x Retention",
+        reach: "50M+ Views",
         description:
-            "Authority reel series breaking down surgeries and doctor Q&As into high-trust stories that convert viewers into clinic consultations.",
+            "End-to-end channel strategy, high-retention scripting, click-worthy thumbnails, SEO optimization, and consistent upload scaling.",
+        image:
+            "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=85",
+        tags: ["High Retention", "Channel Growth"],
+        accentColor: "#EE1C25",
+        hoverBorder: "hover:border-[#EE1C25]/80 hover:shadow-[0_0_25px_rgba(238,28,37,0.25)]",
+        btnColor: "bg-[#EE1C25]",
+        btnHoverColor: "bg-[#465199]",
+    },
+    {
+        id: "media-production",
+        title: "MEDIA PRODUCTION",
+        client: "4K Cinema & Commercial Shoots",
+        category: "MEDIA PRODUCTION",
+        categoryIcon: Video,
+        metric: "4K Master",
+        reach: "Studio Grade",
+        description:
+            "Director-led cinema shoots, commercial films, product visuals, and precision sound design built for high-impact brand storytelling.",
+        image:
+            "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=85",
+        tags: ["4K Cinema Raw", "Director Led"],
+        accentColor: "#465199",
+        hoverBorder: "hover:border-[#465199]/80 hover:shadow-[0_0_25px_rgba(70,81,153,0.3)]",
+        btnColor: "bg-[#465199]",
+        btnHoverColor: "bg-[#EE1C25]",
+    },
+    {
+        id: "personal-branding",
+        title: "PERSONAL BRANDING",
+        client: "Doctors, Founders & Leaders",
+        category: "PERSONAL BRANDING",
+        categoryIcon: Stethoscope,
+        metric: "4.5x Inquiries",
+        reach: "Authority Reels",
+        description:
+            "Turning clinical and founder expertise into high-trust authority reels and storytelling content that drives direct inbound clients.",
         image:
             "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1200&q=85",
-        tags: ["Clinical Q&A", "Patient Trust"],
+        tags: ["Authority Reels", "Inbound Trust"],
         accentColor: "#EE1C25",
         hoverBorder: "hover:border-[#EE1C25]/80 hover:shadow-[0_0_25px_rgba(238,28,37,0.25)]",
         btnColor: "bg-[#EE1C25]",
         btnHoverColor: "bg-[#465199]",
     },
     {
-        id: "commercial-audio",
-        title: "APEX CYBER-AUDIO 4K COMMERCIAL",
-        client: "Apex Audio Labs · OTT Spot",
-        category: "COMMERCIAL VIDEO",
-        categoryIcon: Video,
-        metric: "3.8M Views",
-        reach: "+320% Sales",
+        id: "gmb-management",
+        title: "GMB MANAGEMENT",
+        client: "Google Business & Local SEO",
+        category: "GMB MANAGEMENT",
+        categoryIcon: MapPin,
+        metric: "#1 Map Pack",
+        reach: "+280% Calls",
         description:
-            "Cinema commercial captured with high-speed macro lenses and custom sound architecture for nationwide OTT and digital ad campaigns.",
+            "Local map ranking dominance, profile optimization, geo-tagged media updates, and review growth that boosts local calls and visits.",
         image:
-            "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=85",
-        tags: ["Cinema 4K", "Macro Lighting"],
+            "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85",
+        tags: ["Top Map Pack", "Local Calls"],
         accentColor: "#465199",
         hoverBorder: "hover:border-[#465199]/80 hover:shadow-[0_0_25px_rgba(70,81,153,0.3)]",
         btnColor: "bg-[#465199]",
         btnHoverColor: "bg-[#EE1C25]",
     },
     {
-        id: "viral-beverage",
-        title: "NEO-ENERGY BEVERAGE MOTION REEL",
-        client: "Neo-Fuel · Viral Campaign",
-        category: "VIRAL REELS",
-        categoryIcon: Flame,
-        metric: "1.2M Reach",
-        reach: "14.5% CTR",
+        id: "social-media-management",
+        title: "SOCIAL MEDIA MANAGEMENT",
+        client: "Content Calendars & Daily Reels",
+        category: "SOCIAL MEDIA MANAGEMENT",
+        categoryIcon: Share2,
+        metric: "+340% Growth",
+        reach: "Multi-Platform",
         description:
-            "High-octane social reel combining speed ramps, dynamic liquid physics, and rhythmic sound design engineered for viral replay.",
+            "Complete social calendar planning, viral short-form editing, daily posting consistency, and audience growth across Instagram & LinkedIn.",
         image:
-            "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=1200&q=85",
-        tags: ["Liquid FX", "Viral 9:16"],
+            "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=85",
+        tags: ["Viral Reels", "Daily Consistency"],
         accentColor: "#EE1C25",
         hoverBorder: "hover:border-[#EE1C25]/80 hover:shadow-[0_0_25px_rgba(238,28,37,0.25)]",
         btnColor: "bg-[#EE1C25]",
         btnHoverColor: "bg-[#465199]",
     },
     {
-        id: "podcast-studio",
-        title: "FOUNDERS UNCUT 4K PODCAST",
-        client: "Founders Network · Multi-Cam",
-        category: "PODCAST PRODUCTION",
-        categoryIcon: Mic,
-        metric: "Top 5 Spotify",
-        reach: "12+ Episodes",
+        id: "meta-ads",
+        title: "META ADS",
+        client: "Paid Acquisition & Lead Funnels",
+        category: "META ADS",
+        categoryIcon: Zap,
+        metric: "4.8x ROAS",
+        reach: "Scale Ready",
         description:
-            "Broadcast-grade 3-camera podcast production, acoustic mastering, and high-retention viral YouTube Shorts cutdown pipeline.",
+            "High-converting ad creatives, scroll-stopping hooks, audience testing, and performance campaigns engineered for profitable scale.",
         image:
-            "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1200&q=85",
-        tags: ["3-Cam 4K", "Viral Shorts"],
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85",
+        tags: ["High ROAS", "Lead Funnels"],
         accentColor: "#465199",
         hoverBorder: "hover:border-[#465199]/80 hover:shadow-[0_0_25px_rgba(70,81,153,0.3)]",
         btnColor: "bg-[#465199]",
         btnHoverColor: "bg-[#EE1C25]",
-    },
-    {
-        id: "luxury-watch",
-        title: "AERO CHRONO LUXURY PRODUCT SHOOT",
-        client: "Aero Horology Geneva · E-Comm",
-        category: "PRODUCT CINEMA",
-        categoryIcon: Sparkles,
-        metric: "+410% Amazon CTR",
-        reach: "Macro 4K",
-        description:
-            "Ultra-crisp macro cinematography highlighting micro-mechanical movement precision and sapphire crystal reflections.",
-        image:
-            "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=85",
-        tags: ["Macro Cinema", "Precision Lighting"],
-        accentColor: "#EE1C25",
-        hoverBorder: "hover:border-[#EE1C25]/80 hover:shadow-[0_0_25px_rgba(238,28,37,0.25)]",
-        btnColor: "bg-[#EE1C25]",
-        btnHoverColor: "bg-[#465199]",
     },
 ];
 
@@ -125,19 +143,19 @@ const GsapHorizontalScroll = ({ onOpenReel, onOpenBrief }) => {
 
         matchMediaContext.add("(min-width: 0px)", () => {
             const getScrollAmount = () => {
-                const extraOffset = window.innerWidth < 768 ? 32 : 80;
-                return -(track.scrollWidth - window.innerWidth + extraOffset);
+                const extraOffset = window.innerWidth < 768 ? 16 : 32;
+                const distance = track.scrollWidth - window.innerWidth + extraOffset;
+                return distance > 0 ? -distance : 0;
             };
 
-            const horizontalTween = gsap.to(track, {
-                x: getScrollAmount,
-                ease: "none",
+            const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: section,
                     start: "top top",
-                    end: () => `+=${Math.abs(getScrollAmount())}`,
+                    end: () => `+=${Math.max(window.innerHeight, Math.round(Math.abs(getScrollAmount()) * 1.18))}`,
                     pin: true,
-                    scrub: 1,
+                    pinSpacing: true,
+                    scrub: true,
                     anticipatePin: 1,
                     invalidateOnRefresh: true,
                     onUpdate: (self) => {
@@ -149,7 +167,14 @@ const GsapHorizontalScroll = ({ onOpenReel, onOpenBrief }) => {
                 },
             });
 
-            // Subtle parallax & reveal for each project card
+            // Slide all cards horizontally across the viewport, then hold briefly before unpinning
+            tl.to(track, {
+                x: getScrollAmount,
+                ease: "none",
+                duration: 0.88,
+            }).to({}, { duration: 0.12 });
+
+            // Subtle parallax & reveal for each card
             const cards = track.querySelectorAll(".motion-project-card");
             cards.forEach((card) => {
                 gsap.fromTo(
@@ -161,17 +186,41 @@ const GsapHorizontalScroll = ({ onOpenReel, onOpenBrief }) => {
                         ease: "power2.out",
                         scrollTrigger: {
                             trigger: card,
-                            containerAnimation: horizontalTween,
-                            start: "left 90%",
-                            end: "left 40%",
-                            scrub: 0.5,
+                            containerAnimation: tl,
+                            start: "left 92%",
+                            end: "left 55%",
+                            scrub: 0.3,
                         },
                     }
                 );
             });
         });
 
-        return () => matchMediaContext.revert();
+        // Recalculate ScrollTrigger pin distance once fonts or track dimensions settle
+        let lastWidth = track.scrollWidth;
+        const resizeObserver = new ResizeObserver(() => {
+            if (track.scrollWidth !== lastWidth) {
+                lastWidth = track.scrollWidth;
+                ScrollTrigger.refresh();
+            }
+        });
+        resizeObserver.observe(track);
+
+        if (typeof document !== "undefined" && document.fonts?.ready) {
+            document.fonts.ready.then(() => {
+                ScrollTrigger.refresh();
+            });
+        }
+
+        const refreshTimer = setTimeout(() => {
+            ScrollTrigger.refresh();
+        }, 300);
+
+        return () => {
+            clearTimeout(refreshTimer);
+            resizeObserver.disconnect();
+            matchMediaContext.revert();
+        };
     }, []);
 
     return (
@@ -239,7 +288,7 @@ const GsapHorizontalScroll = ({ onOpenReel, onOpenBrief }) => {
                     )}
                 </div>
 
-                {/* 5 Sleek Cinematic Motion Media Project Cards */}
+                {/* 6 Sleek Motion Media Service Cards */}
                 {motionProjects.map((project) => {
                     return (
                         <div

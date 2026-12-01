@@ -28,6 +28,11 @@ export const SmoothScroll: React.FC<SmoothScrollProps> = ({ children }) => {
     // Synchronize Lenis scroll updates with GSAP ScrollTrigger
     lenis.on("scroll", ScrollTrigger.update);
 
+    // Expose Lenis instance on window so modals/popups can pause and resume it
+    if (typeof window !== "undefined") {
+      (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+    }
+
     // Synchronize GSAP ticker with Lenis raf frame loop
     const onGSAPUpdate = (time: number) => {
       lenis.raf(time * 1000);
@@ -44,6 +49,9 @@ export const SmoothScroll: React.FC<SmoothScrollProps> = ({ children }) => {
     return () => {
       clearTimeout(refreshTimer);
       gsap.ticker.remove(onGSAPUpdate);
+      if (typeof window !== "undefined") {
+        (window as unknown as { __lenis?: Lenis }).__lenis = undefined;
+      }
       lenis.destroy();
     };
   }, []);

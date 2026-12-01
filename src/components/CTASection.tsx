@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { ArrowRight, Play, Zap, ShieldCheck, Award, Phone, MessageCircle } from "lucide-react";
+import { ArrowRight, Play, Zap, ShieldCheck, Award, Phone } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -184,19 +185,19 @@ export const CTASection: React.FC<CTASectionProps> = ({ onOpenBrief, onOpenReel 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm font-sans font-medium text-slate-700">
             <span className="text-slate-500">Need immediate consultation?</span>
             <a
-              href="tel:+919358997828"
+              href="tel:+919131062965"
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 transition-colors font-semibold"
             >
               <Phone className="w-3.5 h-3.5 text-[#EE1C25]" />
-              <span>Call: +91 93589 97828</span>
+              <span>Call: +91 91310 62965</span>
             </a>
             <a
-              href="https://wa.me/919358997828"
+              href="https://wa.me/919131062965"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-colors font-semibold"
             >
-              <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
+              <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
               <span>WhatsApp Chat</span>
             </a>
           </div>

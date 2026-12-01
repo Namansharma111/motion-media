@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Play, Pause, Volume2, VolumeX, Sparkles, CheckCircle2, ShieldAlert } from "lucide-react";
+import { useScrollLock } from "./useScrollLock";
 
 interface ShowreelModalProps {
   isOpen: boolean;
@@ -10,16 +11,35 @@ interface ShowreelModalProps {
 }
 
 export const ShowreelModal: React.FC<ShowreelModalProps> = ({ isOpen, onClose }) => {
+  // Lock background scrolling on the website while the showreel modal is open
+  useScrollLock(isOpen);
+
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const [fps, setFps] = useState("60 FPS");
+
+  // Close modal on Escape key press
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-xl">
+      <div
+        data-lenis-prevent="true"
+        onClick={onClose}
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-xl touch-none"
+      >
         <motion.div
+          onClick={(e) => e.stopPropagation()}
+          data-lenis-prevent="true"
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 20 }}

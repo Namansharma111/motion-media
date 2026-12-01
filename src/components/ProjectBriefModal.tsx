@@ -2,7 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Sparkles, Send, CheckCircle2, ShieldCheck, Phone, MessageSquare } from "lucide-react";
+import { X, Sparkles, Send, CheckCircle2, ShieldCheck, Phone } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
+import { useScrollLock } from "./useScrollLock";
 
 interface ProjectBriefModalProps {
   isOpen: boolean;
@@ -15,13 +17,15 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
   onClose,
   initialDetails = "",
 }) => {
+  // Lock background scrolling on the website while the modal is open
+  useScrollLock(isOpen);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     brand: "",
     service: "video",
-    budget: "₹25,000 – ₹50,000",
     notes: "",
   });
 
@@ -33,6 +37,16 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
     }
   }, [initialDetails]);
 
+  // Close modal on Escape key press
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -41,11 +55,15 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
 
     const serviceLabels: Record<string, string> = {
       video: "Video Production",
+      doctors: "Doctors Personal Branding",
       photoshoot: "Product Photography",
       podcast: "Podcast Production",
-      youtube: "YouTube Content",
-      corporate: "Brand & Corporate Films",
-      creative: "Creative Direction",
+      corporate: "Commercial & Corporate Shoots",
+      youtube: "YouTube Management",
+      social_media: "Social Media Management",
+      meta_ads: "Meta Ads",
+      creative: "Meta Ads",
+      website_seo: "Website & SEO",
     };
 
     const selectedService = serviceLabels[formData.service] || formData.service;
@@ -55,10 +73,9 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
       `📧 *Email:* ${encodeURIComponent(formData.email)}%0A` +
       `📱 *Phone:* ${encodeURIComponent(formData.phone || "Not provided")}%0A` +
       `🎬 *Service:* ${encodeURIComponent(selectedService)}%0A` +
-      `💰 *Budget Range:* ${encodeURIComponent(formData.budget)}%0A` +
       `📝 *Project Details:* ${encodeURIComponent(formData.notes || "Discuss on call")}`;
 
-    const waUrl = `https://wa.me/919358997828?text=${msg}`;
+    const waUrl = `https://wa.me/919131062965?text=${msg}`;
     if (typeof window !== "undefined") {
       window.open(waUrl, "_blank");
     }
@@ -66,12 +83,18 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl">
+      <div
+        data-lenis-prevent="true"
+        onClick={onClose}
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl touch-none"
+      >
         <motion.div
+          onClick={(e) => e.stopPropagation()}
+          data-lenis-prevent="true"
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative w-full max-w-2xl bg-neutral-950 border border-neutral-800 rounded-3xl overflow-hidden shadow-2xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto"
+          className="relative w-full max-w-2xl bg-neutral-950 border border-neutral-800 rounded-3xl overflow-hidden shadow-2xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto overscroll-contain touch-pan-y"
         >
           {/* Close button */}
           <button
@@ -96,21 +119,21 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
               {/* Direct Quick Action Buttons */}
               <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a
-                  href="https://wa.me/919358997828"
+                  href="https://wa.me/919131062965"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bebas text-xl tracking-wider uppercase flex items-center justify-center gap-2 transition-all shadow-lg"
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bebas text-xl tracking-wider uppercase flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer"
                 >
-                  <MessageSquare className="w-5 h-5" />
-                  <span>Chat on WhatsApp (9358997828)</span>
+                  <WhatsAppIcon className="w-5 h-5 text-white" />
+                  <span>Chat on WhatsApp</span>
                 </a>
 
                 <a
-                  href="tel:+919358997828"
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white font-bebas text-xl tracking-wider uppercase flex items-center justify-center gap-2 transition-all shadow-lg"
+                  href="tel:+919131062965"
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white font-bebas text-xl tracking-wider uppercase flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer"
                 >
                   <Phone className="w-4 h-4 text-[#EE1C25]" />
-                  <span>Call: +91 93589 97828</span>
+                  <span>Call Now</span>
                 </a>
               </div>
 
@@ -137,25 +160,23 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
                   Fill in your project brief details below. We reply directly on WhatsApp & Call.
                 </p>
 
-                {/* Instant Helpline Bar */}
-                <div className="mt-3.5 flex flex-wrap items-center gap-3 p-2.5 rounded-xl bg-neutral-900/90 border border-neutral-800 text-xs font-mono">
-                  <span className="text-neutral-400">Direct Helpline:</span>
+                {/* Direct Action Buttons: Call Now & WhatsApp (Without "Helpline:" label) */}
+                <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">
                   <a
-                    href="tel:+919358997828"
-                    className="text-white hover:text-[#EE1C25] font-bold flex items-center gap-1 transition-colors"
+                    href="tel:+919131062965"
+                    className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-neutral-700 text-white text-xs sm:text-sm font-semibold transition-all active:scale-95 cursor-pointer shadow-xs"
                   >
-                    <Phone className="w-3 h-3 text-[#EE1C25]" />
-                    +91 93589 97828 (Call)
+                    <Phone className="w-4 h-4 text-[#EE1C25]" />
+                    <span>Call Now</span>
                   </a>
-                  <span className="text-neutral-600">|</span>
                   <a
-                    href="https://wa.me/919358997828"
+                    href="https://wa.me/919131062965"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#25D366] hover:underline font-bold flex items-center gap-1"
+                    className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 hover:border-emerald-500/50 text-emerald-400 text-xs sm:text-sm font-semibold transition-all active:scale-95 cursor-pointer shadow-xs"
                   >
-                    <MessageSquare className="w-3 h-3" />
-                    WhatsApp
+                    <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                    <span>WhatsApp</span>
                   </a>
                 </div>
               </div>
@@ -183,7 +204,7 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
                     <input
                       required
                       type="tel"
-                      placeholder="e.g. +91 93589 97828"
+                      placeholder="e.g. +91 91310 62965"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       className="w-full px-4 py-3 bg-black border border-neutral-800 rounded-xl text-white text-sm focus:border-[#EE1C25] outline-none"
@@ -219,30 +240,13 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
                       <option value="doctors">Doctors Personal Branding</option>
                       <option value="photoshoot">Product Photography</option>
                       <option value="podcast">Podcast Production</option>
-                      <option value="youtube">YouTube Content</option>
-                      <option value="corporate">Brand & Corporate Films</option>
-                      <option value="creative">Creative Direction</option>
+                      <option value="corporate">Commercial & Corporate Shoots</option>
+                      <option value="youtube">YouTube Management</option>
+                      <option value="social_media">Social Media Management</option>
+                      <option value="meta_ads">Meta Ads</option>
+                      <option value="website_seo">Website & SEO</option>
                     </select>
                   </div>
-                </div>
-
-                {/* Budget Range in Rupees from ₹10,000 to ₹5,00,000+ */}
-                <div>
-                  <label className="block text-xs font-mono uppercase text-slate-400 mb-1">
-                    BUDGET RANGE (IN RUPEES ₹)
-                  </label>
-                  <select
-                    value={formData.budget}
-                    onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                    className="w-full px-4 py-3 bg-black border border-neutral-800 rounded-xl text-white text-sm focus:border-[#EE1C25] outline-none"
-                  >
-                    <option value="₹10,000 – ₹25,000">₹10,000 – ₹25,000 (Starter / Social Reels)</option>
-                    <option value="₹25,000 – ₹50,000">₹25,000 – ₹50,000 (Social Ads & Podcasts)</option>
-                    <option value="₹50,000 – ₹1,00,000">₹50,000 – ₹1,00,000 (Commercial & Brand Film)</option>
-                    <option value="₹1,00,000 – ₹2,50,000">₹1,00,000 – ₹2,50,000 (Clinical Authority & Multi-Cam)</option>
-                    <option value="₹2,50,000 – ₹5,00,000">₹2,50,000 – ₹5,00,000 (Full-Scale Production)</option>
-                    <option value="₹5,00,000+">₹5,00,000+ (360° Studio Campaign / Retainer)</option>
-                  </select>
                 </div>
 
                 <div>
@@ -271,7 +275,7 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
 
                 <div className="text-[11px] text-center text-slate-400 flex items-center justify-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#EE1C25]" />
-                  <span>Direct Hotline: +91 93589 97828 • Fast 15-Min Response</span>
+                  <span>Direct Hotline: +91 91310 62965 • Fast 15-Min Response</span>
                 </div>
               </form>
             </div>

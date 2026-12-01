@@ -3,15 +3,11 @@
 import React, { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { CinematicHeroSection } from "@/components/CinematicHeroSection";
-import { HeroSection } from "@/components/HeroSection";
 import { ScrollExpandVideo } from "@/components/ScrollExpandVideo";
 import { MarqueeTicker } from "@/components/MarqueeTicker";
 import { ServicesGrid } from "@/components/ServicesGrid";
 import GsapHorizontalScroll from "@/components/GsapHorizontalScroll";
-import { CreativeCalculator } from "@/components/CreativeCalculator";
-import { SelectedWorks } from "@/components/SelectedWorks";
 import { FAQSection } from "@/components/FAQSection";
-import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
 import { ShowreelModal } from "@/components/ShowreelModal";
 import { ProjectBriefModal } from "@/components/ProjectBriefModal";
@@ -22,11 +18,6 @@ export default function Home() {
   const [briefOpen, setBriefOpen] = useState(false);
   const [briefDetails, setBriefDetails] = useState("");
   const [isMuted, setIsMuted] = useState(false);
-
-  const handleOpenBriefWithDetails = (details: string) => {
-    setBriefDetails(details);
-    setBriefOpen(true);
-  };
 
   return (
     <SmoothScroll>
@@ -42,7 +33,7 @@ export default function Home() {
           onToggleMute={() => setIsMuted(!isMuted)}
         />
 
-        {/* Cinematic Hero Section (New) */}
+        {/* Cinematic Hero Section */}
         <CinematicHeroSection
           onOpenReel={() => setReelOpen(true)}
           onOpenBrief={() => {
@@ -74,23 +65,8 @@ export default function Home() {
           }}
         />
 
-        {/* Portfolio Selected Works Grid */}
-        <SelectedWorks onOpenReel={() => setReelOpen(true)} />
-
-        {/* Instant Project Cost & Turnaround Calculator */}
-        <CreativeCalculator onOpenBriefWithDetails={handleOpenBriefWithDetails} />
-
         {/* FAQ Section */}
         <FAQSection />
-
-        {/* Bottom Call To Action */}
-        <CTASection
-          onOpenBrief={() => {
-            setBriefDetails("");
-            setBriefOpen(true);
-          }}
-          onOpenReel={() => setReelOpen(true)}
-        />
 
         {/* Footer */}
         <Footer />

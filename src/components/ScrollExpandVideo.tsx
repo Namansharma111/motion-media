@@ -15,6 +15,7 @@ export const ScrollExpandVideo: React.FC<ScrollExpandVideoProps> = ({
   const pinSectionRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const videoWrapperRef = useRef<HTMLDivElement>(null);
+  const cornerShadowRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const [isPlaying, setIsPlaying] = useState(true);
@@ -45,13 +46,15 @@ export const ScrollExpandVideo: React.FC<ScrollExpandVideoProps> = ({
             width: "75%",
             height: "58vh",
             borderRadius: "32px",
-            boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+            boxShadow:
+              "-18px -18px 60px -12px rgba(238, 28, 37, 0.14), 18px 18px 60px -12px rgba(70, 81, 153, 0.18), 0 32px 80px -12px rgba(0, 0, 0, 0.95)",
           },
           {
             width: "100%",
             height: "100vh",
             borderRadius: "0px",
-            boxShadow: "0 0 0 0 rgba(0, 0, 0, 0)",
+            boxShadow:
+              "0 0 0 0 rgba(238, 28, 37, 0), 0 0 0 0 rgba(70, 81, 153, 0), 0 0 0 0 rgba(0, 0, 0, 0)",
             ease: "none",
           }
         );
@@ -62,6 +65,16 @@ export const ScrollExpandVideo: React.FC<ScrollExpandVideoProps> = ({
             videoWrapperRef.current,
             { scale: 1.2 },
             { scale: 1.0, ease: "none" },
+            0
+          );
+        }
+
+        // 3. Soften corner shadow vignette as video expands to full-bleed
+        if (cornerShadowRef.current) {
+          tl.fromTo(
+            cornerShadowRef.current,
+            { opacity: 1 },
+            { opacity: 0.25, ease: "none" },
             0
           );
         }
@@ -93,7 +106,7 @@ export const ScrollExpandVideo: React.FC<ScrollExpandVideoProps> = ({
     <div
       id="about"
       ref={pinSectionRef}
-      className="relative w-full h-screen bg-[#F7F8FC] bg-noise flex items-center justify-center overflow-hidden z-20 select-none"
+      className="relative w-full h-screen bg-[#07080d] bg-noise flex items-center justify-center overflow-hidden z-20 select-none"
     >
       {/* Ambient Studio Glow behind video */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[380px] bg-gradient-to-r from-[#EE1C25]/10 via-[#465199]/15 to-[#465199]/15 blur-[130px] pointer-events-none rounded-full" />
@@ -101,7 +114,7 @@ export const ScrollExpandVideo: React.FC<ScrollExpandVideoProps> = ({
       {/* Pure Expanding Cinematic Video Container */}
       <div
         ref={cardRef}
-        className="relative overflow-hidden flex items-center justify-center bg-black border border-slate-200/80 shadow-2xl transition-all max-w-[100vw]"
+        className="relative overflow-hidden flex items-center justify-center bg-black border border-white/10 max-w-[100vw]"
       >
         <div
           ref={videoWrapperRef}
@@ -120,6 +133,17 @@ export const ScrollExpandVideo: React.FC<ScrollExpandVideoProps> = ({
             Your browser does not support the video tag.
           </video>
         </div>
+
+        {/* Cinematic Corner & Edge Vignette Shadow Overlay */}
+        <div
+          ref={cornerShadowRef}
+          className="absolute inset-0 z-10 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(120% 110% at 50% 50%, transparent 58%, rgba(7, 8, 13, 0.42) 84%, rgba(7, 8, 13, 0.88) 100%)",
+            boxShadow: "inset 0 0 42px rgba(7, 8, 13, 0.72)",
+          }}
+        />
 
         {/* Minimal Play/Pause & Sound Controls */}
         <div className="absolute bottom-6 right-6 z-30 flex items-center gap-3 pointer-events-auto">
