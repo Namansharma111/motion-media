@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import { Check, ArrowRight, Stethoscope, Video, TrendingUp } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "framer-motion";
+import { fadeUpHeader, fadeUpItem } from "./revealMotion";
 
 const GoogleIcon: React.FC<{ className?: string }> = ({ className = "w-3.5 h-3.5" }) => (
   <svg className={`${className} shrink-0`} viewBox="0 0 24 24" fill="none">
@@ -27,66 +27,10 @@ const GoogleIcon: React.FC<{ className?: string }> = ({ className = "w-3.5 h-3.5
 );
 
 interface ServicesGridProps {
-  onOpenBrief: () => void;
+  onOpenBrief: (bgImage?: string) => void;
 }
 
 export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBrief }) => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const ctx = gsap.context(() => {
-      if (headerRef.current) {
-        gsap.fromTo(
-          headerRef.current,
-          { opacity: 0, y: 25 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: headerRef.current,
-              start: "top 90%",
-              once: true,
-            },
-          }
-        );
-      }
-
-      if (cardsRef.current) {
-        gsap.fromTo(
-          cardsRef.current.children,
-          { opacity: 0, y: 20 },
-          {
-            opacity: 1,
-            y: 0,
-            stagger: 0.08,
-            duration: 0.5,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: cardsRef.current,
-              start: "top 95%",
-              once: true,
-            },
-          }
-        );
-      }
-    }, sectionRef);
-
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 150);
-
-    return () => {
-      clearTimeout(timer);
-      ctx.revert();
-    };
-  }, []);
-
   const practices = [
     {
       id: "doctors-branding",
@@ -138,7 +82,6 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBrief }) => {
 
   return (
     <section
-      ref={sectionRef}
       id="services"
       className="py-20 bg-[#08090E] relative overflow-hidden select-none"
     >
@@ -149,7 +92,10 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBrief }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Section Header */}
-        <div ref={headerRef} className="text-center max-w-3xl mx-auto mb-12">
+        <motion.div
+          {...fadeUpHeader}
+          className="text-center max-w-3xl mx-auto mb-12"
+        >
           <div className="flex items-center justify-center gap-2 mb-2.5">
             <span className="w-5 h-[2px] bg-[#EE1C25]" />
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#EE1C25]">
@@ -163,19 +109,19 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBrief }) => {
           <p className="mt-3 text-neutral-400 font-sans text-sm sm:text-base font-light leading-relaxed max-w-2xl mx-auto">
             From clinical authority & doctor personal branding to full-scale commercial media production — we engineer high-impact visuals that build authority and drive growth.
           </p>
-        </div>
+        </motion.div>
 
         {/* 2 Focused Cards with High-Visibility Background Images */}
         <div
-          ref={cardsRef}
           className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto"
         >
-          {practices.map((practice) => {
+          {practices.map((practice, pIdx) => {
             const Icon = practice.icon;
             return (
-              <div
+              <motion.div
                 key={practice.id}
-                className={`group relative rounded-3xl overflow-hidden border border-neutral-800 ${practice.hoverBorder} transition-all duration-500 shadow-2xl min-h-[440px] sm:min-h-[470px] flex flex-col justify-between p-6 sm:p-7`}
+                {...fadeUpItem(pIdx)}
+                className={`group relative rounded-3xl overflow-hidden border border-neutral-800 ${practice.hoverBorder} transition-[border-color,box-shadow] duration-500 shadow-2xl min-h-[440px] sm:min-h-[470px] flex flex-col justify-between p-6 sm:p-7`}
               >
                 {/* Background Image - High Opacity & Crisp Visibility */}
                 <img
@@ -255,7 +201,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBrief }) => {
 
                   {/* High-Converting CTA Action Button */}
                   <button
-                    onClick={onOpenBrief}
+                    onClick={() => onOpenBrief(practice.bgImage)}
                     className={`relative group/btn overflow-hidden w-full py-3.5 ${practice.btnBase} text-white font-bebas text-xl tracking-wider uppercase rounded-xl shadow-xl active:scale-95 transition-all flex items-center justify-center gap-2`}
                   >
                     {/* Smooth Left-to-Right Single Color Fill on Hover */}
@@ -268,7 +214,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBrief }) => {
                     </span>
                   </button>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

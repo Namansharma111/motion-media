@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { MotionConfig } from "framer-motion";
 
 interface SmoothScrollProps {
   children: React.ReactNode;
@@ -42,11 +43,15 @@ export const SmoothScroll: React.FC<SmoothScrollProps> = ({ children }) => {
     gsap.ticker.lagSmoothing(0);
 
     // Refresh ScrollTrigger when page loads completely
+    const onWindowLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onWindowLoad);
+
     const refreshTimer = setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 200);
+    }, 250);
 
     return () => {
+      window.removeEventListener("load", onWindowLoad);
       clearTimeout(refreshTimer);
       gsap.ticker.remove(onGSAPUpdate);
       if (typeof window !== "undefined") {
@@ -56,7 +61,11 @@ export const SmoothScroll: React.FC<SmoothScrollProps> = ({ children }) => {
     };
   }, []);
 
-  return <div className="smooth-scroll-wrapper">{children}</div>;
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="smooth-scroll-wrapper">{children}</div>
+    </MotionConfig>
+  );
 };
 
 export default SmoothScroll;

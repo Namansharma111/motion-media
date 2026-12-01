@@ -10,12 +10,14 @@ interface ProjectBriefModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialDetails?: string;
+  bgImage?: string | null;
 }
 
 export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
   isOpen,
   onClose,
   initialDetails = "",
+  bgImage = null,
 }) => {
   // Lock background scrolling on the website while the modal is open
   useScrollLock(isOpen);
@@ -48,6 +50,16 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
+
+  const fieldClass = `w-full px-4 py-3 border rounded-xl text-white text-sm focus:border-[#EE1C25] outline-none ${
+    bgImage
+      ? "bg-black/80 backdrop-blur-md border-white/20"
+      : "bg-black border-neutral-800"
+  }`;
+
+  const labelClass = `block text-xs font-mono uppercase mb-1 ${
+    bgImage ? "text-slate-200 font-semibold drop-shadow-xs" : "text-slate-400"
+  }`;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -94,15 +106,33 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative w-full max-w-2xl bg-neutral-950 border border-neutral-800 rounded-3xl overflow-hidden shadow-2xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto overscroll-contain touch-pan-y"
+          className="relative w-full max-w-2xl bg-neutral-950 border border-neutral-800 rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] flex flex-col"
         >
-          {/* Close button */}
-          <button
-            onClick={onClose}
-            className="absolute top-6 right-6 p-2 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:bg-[#EE1C25] transition-colors cursor-pointer"
+          {/* Optional Card Background Image (shown only when opened from ServicesGrid cards) */}
+          {bgImage && (
+            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+              <img
+                src={bgImage}
+                alt=""
+                aria-hidden="true"
+                className="w-full h-full object-cover object-top opacity-[0.52] scale-105 filter brightness-[0.95] contrast-[1.08]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-neutral-950/35 via-neutral-950/65 to-neutral-950/92" />
+              <div className="absolute inset-0 bg-gradient-to-r from-neutral-950/70 via-neutral-950/25 to-transparent" />
+            </div>
+          )}
+
+          <div
+            data-lenis-prevent="true"
+            className="relative z-10 p-6 sm:p-8 overflow-y-auto overscroll-contain touch-pan-y"
           >
-            <X className="w-5 h-5" />
-          </button>
+            {/* Close button */}
+            <button
+              onClick={onClose}
+              className="absolute top-6 right-6 p-2 rounded-full bg-neutral-900/90 border border-neutral-800 text-neutral-300 hover:text-white hover:bg-[#EE1C25] transition-colors cursor-pointer z-20"
+            >
+              <X className="w-5 h-5" />
+            </button>
 
           {submitted ? (
             <div className="py-10 text-center space-y-5">
@@ -156,7 +186,7 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
                 <h3 className="font-bebas text-3xl sm:text-4xl text-white tracking-wide uppercase">
                   TELL US ABOUT YOUR <span className="text-[#EE1C25]">VISION</span>
                 </h3>
-                <p className="text-xs text-neutral-400">
+                <p className={`text-xs ${bgImage ? "text-neutral-200" : "text-neutral-400"}`}>
                   Fill in your project brief details below. We reply directly on WhatsApp & Call.
                 </p>
 
@@ -184,7 +214,7 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-mono uppercase text-slate-400 mb-1">
+                    <label className={labelClass}>
                       YOUR NAME *
                     </label>
                     <input
@@ -193,12 +223,12 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
                       placeholder="e.g. Dr. Aryan Mehta / Rahul Sharma"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3 bg-black border border-neutral-800 rounded-xl text-white text-sm focus:border-[#EE1C25] outline-none"
+                      className={fieldClass}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase text-slate-400 mb-1">
+                    <label className={labelClass}>
                       PHONE / WHATSAPP NUMBER *
                     </label>
                     <input
@@ -207,14 +237,14 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
                       placeholder="e.g. +91 91310 62965"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-4 py-3 bg-black border border-neutral-800 rounded-xl text-white text-sm focus:border-[#EE1C25] outline-none"
+                      className={fieldClass}
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-mono uppercase text-slate-400 mb-1">
+                    <label className={labelClass}>
                       WORK EMAIL *
                     </label>
                     <input
@@ -223,18 +253,18 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
                       placeholder="alex@brand.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-3 bg-black border border-neutral-800 rounded-xl text-white text-sm focus:border-[#EE1C25] outline-none"
+                      className={fieldClass}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase text-slate-400 mb-1">
+                    <label className={labelClass}>
                       PRIMARY SERVICE
                     </label>
                     <select
                       value={formData.service}
                       onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                      className="w-full px-4 py-3 bg-black border border-neutral-800 rounded-xl text-white text-sm focus:border-[#EE1C25] outline-none"
+                      className={fieldClass}
                     >
                       <option value="video">Video Production</option>
                       <option value="doctors">Doctors Personal Branding</option>
@@ -250,7 +280,7 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono uppercase text-slate-400 mb-1">
+                  <label className={labelClass}>
                     PROJECT DETAILS / REFERENCE LINKS
                   </label>
                   <textarea
@@ -258,7 +288,7 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
                     placeholder="Describe your goals, doctor specialization, style preferences or paste reference video links..."
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    className="w-full px-4 py-3 bg-black border border-neutral-800 rounded-xl text-white text-sm focus:border-[#EE1C25] outline-none"
+                    className={fieldClass}
                   />
                 </div>
 
@@ -280,6 +310,7 @@ export const ProjectBriefModal: React.FC<ProjectBriefModalProps> = ({
               </form>
             </div>
           )}
+          </div>
         </motion.div>
       </div>
     </AnimatePresence>

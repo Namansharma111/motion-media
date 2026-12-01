@@ -1,124 +1,166 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { ChevronDown } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React, { useState } from "react";
+import { Plus, Minus } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { fadeUpHeader, fadeUpItem } from "./revealMotion";
+
+interface FAQItem {
+  num: string;
+  category: string;
+  q: string;
+  a: string;
+}
+
+const faqs: FAQItem[] = [
+  {
+    num: "01",
+    category: "TURNAROUND",
+    q: "What is the typical turnaround time for a shoot or video project?",
+    a: "Our standard delivery is 3 to 5 business days for commercial videos, doctor authority reels, and product shoots. An express 48-hour priority rush option is also available for tight launch deadlines.",
+  },
+  {
+    num: "02",
+    category: "PERSONAL BRANDING",
+    q: "How do Doctors & Executive Personal Branding sessions work?",
+    a: "We handle topic research, hook scripting, on-location or studio 4K filming, teleprompter support, and authority editing—allowing you to batch-record an entire month of content in one 3-hour session.",
+  },
+  {
+    num: "03",
+    category: "YOUTUBE",
+    q: "How do you optimize YouTube channels for high retention and views?",
+    a: "We engineer pacing with strong first-5-second retention hooks, kinetic motion callouts, sound design, high-CTR custom thumbnails, and complete YouTube SEO packaging across long-form and Shorts.",
+  },
+  {
+    num: "04",
+    category: "META ADS",
+    q: "Do you handle both Meta Ads creatives and performance scaling?",
+    a: "Yes. From scripting and shooting scroll-stopping ad hooks to creative A/B testing, retargeting funnels, and daily ROAS optimization, our team manages both production and paid performance.",
+  },
+  {
+    num: "05",
+    category: "GROWTH & GMB",
+    q: "What is included in Social Media & GMB Management?",
+    a: "We manage full monthly content calendars, viral Reels editing, consistent posting across Instagram & LinkedIn, and Google My Business optimization to rank higher in local Map Packs and drive inbound calls.",
+  },
+  {
+    num: "06",
+    category: "DELIVERABLES",
+    q: "What formats do you deliver and what is your revision policy?",
+    a: "We export crisp 4K masters in 16:9 (YouTube & Web), 9:16 (Reels & Shorts), and 1:1 formats. Every project includes 2 full rounds of free revisions covering pacing, color grading, and motion graphics.",
+  },
+];
 
 export const FAQSection: React.FC = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
+  const leftColumn = faqs.slice(0, 3);
+  const rightColumn = faqs.slice(3, 6);
 
-  const faqs = [
-    {
-      q: "What is the typical turnaround time for a Video or Product Shoot?",
-      a: "Our standard delivery timeframe is 3 to 5 business days for commercial videos and product shoots. Express 48-hour priority rush is available for tight launch deadlines.",
-    },
-    {
-      q: "Do you handle Product Photoshoots directly or require shipped physical samples?",
-      a: "You can ship your physical product to our studio, or send us high-res photo assets and brand guidelines for lifestyle composite and studio setups.",
-    },
-    {
-      q: "How do you optimize YouTube Videos for high retention and views?",
-      a: "We engineer video pacing with retention hooks in the first 5 seconds, custom kinetic lower thirds, animated sound effect callouts, visual zooms, and high CTR custom thumbnail design.",
-    },
-    {
-      q: "What video formats and aspect ratios do you deliver?",
-      a: "We export in crisp 4K Ultra HD in 16:9 (YouTube & Web), 9:16 (Instagram Reels, TikTok & Shorts), and 1:1 square format. All master files and project source assets are included.",
-    },
-    {
-      q: "What is your revision policy?",
-      a: "Every project includes 2 full rounds of free revisions for timing, color grading, sound design, and motion graphic adjustments.",
-    },
-  ];
+  const renderCard = (faq: FAQItem, idx: number) => {
+    const isOpen = openIndex === idx;
+    return (
+      <motion.div
+        key={faq.num}
+        {...fadeUpItem(idx % 3)}
+        className={`rounded-2xl border transition-[background-color,border-color,box-shadow] duration-300 overflow-hidden ${
+          isOpen
+            ? "bg-white border-[#EE1C25]/40 shadow-xl shadow-slate-900/5"
+            : "bg-[#F8FAFC] border-slate-200/90 hover:border-slate-300 hover:bg-white shadow-xs"
+        }`}
+      >
+        <button
+          type="button"
+          aria-expanded={isOpen}
+          onClick={() => setOpenIndex(isOpen ? null : idx)}
+          className="w-full p-5 sm:p-6 text-left flex items-start justify-between gap-4 cursor-pointer group"
+        >
+          <div>
+            <span className="block text-[10px] font-mono font-bold tracking-[0.18em] uppercase text-[#465199] mb-1">
+              {faq.category}
+            </span>
+            <span
+              className={`block font-sans font-semibold text-base sm:text-[17px] leading-snug transition-colors ${
+                isOpen
+                  ? "text-slate-950"
+                  : "text-slate-800 group-hover:text-slate-950"
+              }`}
+            >
+              {faq.q}
+            </span>
+          </div>
 
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+          <span
+            className={`mt-1 w-8 h-8 rounded-full flex items-center justify-center shrink-0 border transition-all duration-300 ${
+              isOpen
+                ? "bg-[#EE1C25] border-[#EE1C25] text-white rotate-180"
+                : "bg-white border-slate-200 text-slate-500 group-hover:border-slate-300 group-hover:text-slate-900"
+            }`}
+          >
+            {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+          </span>
+        </button>
 
-    const ctx = gsap.context(() => {
-      if (headerRef.current) {
-        gsap.fromTo(
-          headerRef.current,
-          { opacity: 0, y: 35 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: headerRef.current,
-              start: "top 85%",
-            },
-          }
-        );
-      }
-
-      if (listRef.current) {
-        gsap.fromTo(
-          listRef.current.children,
-          { opacity: 0, x: -30 },
-          {
-            opacity: 1,
-            x: 0,
-            stagger: 0.1,
-            duration: 0.7,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: listRef.current,
-              start: "top 80%",
-            },
-          }
-        );
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+        <AnimatePresence initial={false}>
+          {isOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="px-5 sm:px-6 pb-5 sm:pb-6 text-slate-600 font-sans text-sm leading-relaxed border-t border-slate-100 pt-3.5">
+                {faq.a}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
+    );
+  };
 
   return (
     <section
-      ref={sectionRef}
       id="faq"
-      className="py-24 bg-[#FFFFFF] relative border-t border-slate-200"
+      className="py-20 sm:py-24 bg-[#FFFFFF] relative border-t border-slate-200 overflow-hidden select-none"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div ref={headerRef} className="text-center mb-12">
-          <h2 className="font-bebas text-5xl sm:text-7xl text-slate-950 uppercase tracking-tight">
+      {/* Subtle Studio Corner Accents */}
+      <div className="absolute top-0 right-1/4 w-[420px] h-[260px] bg-[#EE1C25]/[0.03] blur-[110px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-[420px] h-[260px] bg-[#465199]/[0.04] blur-[110px] rounded-full pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header */}
+        <motion.div
+          {...fadeUpHeader}
+          className="text-center max-w-3xl mx-auto mb-12 sm:mb-14"
+        >
+          <div className="flex items-center justify-center gap-2 mb-2.5">
+            <span className="w-5 h-[2px] bg-[#EE1C25]" />
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#EE1C25]">
+              STUDIO INSIGHTS & FAQ
+            </span>
+            <span className="w-5 h-[2px] bg-[#EE1C25]" />
+          </div>
+
+          <h2 className="font-bebas text-4xl sm:text-6xl lg:text-7xl text-slate-950 uppercase tracking-tight leading-[0.95]">
             EVERYTHING YOU NEED TO <span className="text-[#EE1C25]">KNOW</span>
           </h2>
-        </div>
 
-        <div ref={listRef} className="space-y-4">
-          {faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={idx}
-                className="bg-[#F8FAFC] border border-slate-200 rounded-2xl overflow-hidden transition-all shadow-xs hover:border-slate-300"
-              >
-                <button
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full p-6 text-left flex items-center justify-between gap-4 font-bebas text-2xl text-slate-900 tracking-wide hover:text-[#EE1C25] transition-colors"
-                >
-                  <span>{faq.q}</span>
-                  <ChevronDown
-                    className={`w-6 h-6 shrink-0 transition-transform ${
-                      isOpen ? "rotate-180 text-[#EE1C25]" : "text-slate-400"
-                    }`}
-                  />
-                </button>
+          <p className="mt-3 text-slate-600 font-sans text-sm sm:text-base font-normal leading-relaxed max-w-2xl mx-auto">
+            Quick answers on shoot workflows, personal branding, YouTube growth, Meta Ads scaling, and production deliverables.
+          </p>
+        </motion.div>
 
-                {isOpen && (
-                  <div className="px-6 pb-6 text-slate-600 font-sans text-sm leading-relaxed border-t border-slate-200/80 pt-4">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+        {/* 2-Column on Desktop, Single Column on Mobile (6 Total FAQs) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 items-start">
+          <div className="flex flex-col gap-4 lg:gap-5">
+            {leftColumn.map((faq, i) => renderCard(faq, i))}
+          </div>
+
+          <div className="flex flex-col gap-4 lg:gap-5">
+            {rightColumn.map((faq, i) => renderCard(faq, i + 3))}
+          </div>
         </div>
       </div>
     </section>

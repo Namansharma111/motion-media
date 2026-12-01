@@ -7,7 +7,9 @@ import { ScrollExpandVideo } from "@/components/ScrollExpandVideo";
 import { MarqueeTicker } from "@/components/MarqueeTicker";
 import { ServicesGrid } from "@/components/ServicesGrid";
 import GsapHorizontalScroll from "@/components/GsapHorizontalScroll";
+import { TeamSection } from "@/components/TeamSection";
 import { FAQSection } from "@/components/FAQSection";
+import { ReviewsSection } from "@/components/ReviewsSection";
 import { Footer } from "@/components/Footer";
 import { ShowreelModal } from "@/components/ShowreelModal";
 import { ProjectBriefModal } from "@/components/ProjectBriefModal";
@@ -17,17 +19,21 @@ export default function Home() {
   const [reelOpen, setReelOpen] = useState(false);
   const [briefOpen, setBriefOpen] = useState(false);
   const [briefDetails, setBriefDetails] = useState("");
+  const [briefBgImage, setBriefBgImage] = useState<string | null>(null);
   const [isMuted, setIsMuted] = useState(false);
+
+  const handleOpenBrief = (bgImage?: string) => {
+    setBriefDetails("");
+    setBriefBgImage(bgImage ?? null);
+    setBriefOpen(true);
+  };
 
   return (
     <SmoothScroll>
       <main className="min-h-screen bg-[#08090E] text-slate-100 selection:bg-[#EE1C25] selection:text-white relative font-sans overflow-x-hidden">
         {/* Top Navbar */}
         <Navbar
-          onOpenBrief={() => {
-            setBriefDetails("");
-            setBriefOpen(true);
-          }}
+          onOpenBrief={() => handleOpenBrief()}
           onOpenReel={() => setReelOpen(true)}
           isMuted={isMuted}
           onToggleMute={() => setIsMuted(!isMuted)}
@@ -36,10 +42,7 @@ export default function Home() {
         {/* Cinematic Hero Section */}
         <CinematicHeroSection
           onOpenReel={() => setReelOpen(true)}
-          onOpenBrief={() => {
-            setBriefDetails("");
-            setBriefOpen(true);
-          }}
+          onOpenBrief={() => handleOpenBrief()}
         />
 
         {/* Scroll-Expanding Fullscreen Cinematic Video */}
@@ -50,23 +53,23 @@ export default function Home() {
 
         {/* Expertise & Services Grid */}
         <ServicesGrid
-          onOpenBrief={() => {
-            setBriefDetails("");
-            setBriefOpen(true);
-          }}
+          onOpenBrief={(bgImage) => handleOpenBrief(bgImage)}
         />
 
         {/* GSAP Horizontal Scrolling Section */}
         <GsapHorizontalScroll
           onOpenReel={() => setReelOpen(true)}
-          onOpenBrief={() => {
-            setBriefDetails("");
-            setBriefOpen(true);
-          }}
+          onOpenBrief={() => handleOpenBrief()}
         />
+
+        {/* Team Behind Motion Media */}
+        <TeamSection />
 
         {/* FAQ Section */}
         <FAQSection />
+
+        {/* Client Reviews Carousel */}
+        <ReviewsSection />
 
         {/* Footer */}
         <Footer />
@@ -76,8 +79,12 @@ export default function Home() {
         
         <ProjectBriefModal
           isOpen={briefOpen}
-          onClose={() => setBriefOpen(false)}
+          onClose={() => {
+            setBriefOpen(false);
+            setBriefBgImage(null);
+          }}
           initialDetails={briefDetails}
+          bgImage={briefBgImage}
         />
       </main>
     </SmoothScroll>
