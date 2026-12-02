@@ -2,8 +2,11 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { BrandLogo } from "./BrandLogo";
-import { Sparkles, ArrowUpRight, Menu, X } from "lucide-react";
+import { Sparkles, ArrowUpRight, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useScrollLock } from "./useScrollLock";
+import { WhatsAppIcon } from "./WhatsAppIcon";
+import { InstagramIcon } from "./InstagramIcon";
 
 interface NavbarProps {
   onOpenBrief: () => void;
@@ -13,10 +16,10 @@ interface NavbarProps {
 }
 
 const navLinks = [
-  { label: "Home", href: "#home", targetId: "home", opensBrief: false },
-  { label: "About", href: "#team", targetId: "team", opensBrief: false },
-  { label: "Services", href: "#services", targetId: "services", opensBrief: false },
-  { label: "Contact", href: "#contact", targetId: "", opensBrief: true },
+  { num: "01", label: "Home", href: "#home", targetId: "home", opensBrief: false },
+  { num: "02", label: "About", href: "#team", targetId: "team", opensBrief: false },
+  { num: "03", label: "Services", href: "#services", targetId: "services", opensBrief: false },
+  { num: "04", label: "Contact", href: "#contact", targetId: "", opensBrief: true },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -27,6 +30,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [activeLink, setActiveLink] = useState("Home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navLockUntilRef = useRef(0);
+
+  // Lock background page scroll while mobile full-screen menu is open
+  useScrollLock(mobileMenuOpen);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -93,6 +99,23 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener("scroll", handleScroll);
   }, [mobileMenuOpen]);
 
+  // Close mobile drawer on Escape key or when resizing to desktop width
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    const handleResize = () => {
+      if (window.innerWidth >= 768) setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [mobileMenuOpen]);
+
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     item: (typeof navLinks)[number]
@@ -124,134 +147,240 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 py-3.5 sm:py-4 transition-[transform,background-color,box-shadow,backdrop-filter] duration-300 ease-out transform-gpu ${
-        visible ? "translate-y-0" : "-translate-y-full"
-      } ${
-        scrolled
-          ? "bg-[#08090E]/85 backdrop-blur-xl shadow-[0_10px_35px_rgba(0,0,0,0.45)]"
-          : "bg-[#08090E]/0 shadow-none"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand Logo */}
-        <a
-          href="#home"
-          onClick={(e) => handleNavClick(e, navLinks[0])}
-        >
-          <BrandLogo darkText={false} />
-        </a>
-
-        {/* Desktop Navigation Links — iPhone Liquid Glass Segmented Pill */}
-        <nav className="hidden md:flex items-center gap-1 bg-white/[0.07] backdrop-blur-2xl backdrop-saturate-150 p-1 rounded-full border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_12px_32px_rgba(0,0,0,0.45)]">
-          {navLinks.map((link) => {
-            const isActive = activeLink === link.label;
-            return (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link)}
-                className={`relative px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-200 active:scale-[0.94] select-none ${
-                  isActive
-                    ? "text-white font-semibold"
-                    : "text-white/75 hover:text-white"
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="iphoneGlassPill"
-                    transition={{
-                      type: "spring",
-                      stiffness: 420,
-                      damping: 32,
-                      mass: 0.75,
-                    }}
-                    className="absolute inset-0 rounded-full bg-gradient-to-b from-white/25 via-white/15 to-white/[0.08] backdrop-blur-md border border-white/30 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_4px_14px_rgba(0,0,0,0.35)] -z-0"
-                  >
-                    <span className="absolute inset-x-3 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/65 to-transparent rounded-full" />
-                  </motion.span>
-                )}
-                <span className="relative z-10">{link.label}</span>
-              </a>
-            );
-          })}
-        </nav>
-
-        {/* Right Action CTA Button */}
-        <div className="hidden md:flex items-center gap-3">
-          <button
-            onClick={onOpenBrief}
-            className="relative group overflow-hidden rounded-full px-6 py-2.5 bg-[#EE1C25] text-white font-semibold text-xs tracking-wider uppercase shadow-md active:scale-95 transition-all"
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 py-3.5 sm:py-4 transition-[transform,background-color,box-shadow,backdrop-filter] duration-300 ease-out transform-gpu ${visible || mobileMenuOpen ? "translate-y-0" : "-translate-y-full"
+          } ${mobileMenuOpen
+            ? "bg-transparent shadow-none"
+            : scrolled
+              ? "bg-[#08090E]/85 backdrop-blur-xl shadow-[0_10px_35px_rgba(0,0,0,0.45)]"
+              : "bg-[#08090E]/0 shadow-none"
+          }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+          {/* Brand Logo */}
+          <a
+            href="#home"
+            onClick={(e) => handleNavClick(e, navLinks[0])}
           >
-            {/* Smooth Left-to-Right Single Color Fill on Hover */}
-            <span className="absolute inset-0 bg-[#465199] -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
-            <span className="relative z-10 flex items-center gap-1.5 font-medium">
-              <Sparkles className="w-3.5 h-3.5 text-white" />
-              <span>Start Project</span>
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
-            </span>
-          </button>
-        </div>
+            <BrandLogo darkText={false} />
+          </a>
 
-        {/* Mobile Hamburger Menu button */}
-        <div className="flex items-center gap-2 md:hidden">
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Menu"
-            className="p-2 text-white/90 hover:text-white bg-white/[0.08] backdrop-blur-xl border border-white/15 rounded-xl active:scale-95 transition-all"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-      </div>
+          {/* Desktop Navigation Links — iPhone Liquid Glass Segmented Pill */}
+          <nav className="hidden md:flex items-center gap-1 bg-white/[0.07] backdrop-blur-2xl backdrop-saturate-150 p-1 rounded-full border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_12px_32px_rgba(0,0,0,0.45)]">
+            {navLinks.map((link) => {
+              const isActive = activeLink === link.label;
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={(e) => handleNavClick(e, link)}
+                  className={`relative px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-200 active:scale-[0.94] select-none ${isActive
+                      ? "text-white font-semibold"
+                      : "text-white/75 hover:text-white"
+                    }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="iphoneGlassPill"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 32,
+                        mass: 0.75,
+                      }}
+                      className="absolute inset-0 rounded-full bg-gradient-to-b from-white/25 via-white/15 to-white/[0.08] backdrop-blur-md border border-white/30 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_4px_14px_rgba(0,0,0,0.35)] -z-0"
+                    >
+                      <span className="absolute inset-x-3 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/65 to-transparent rounded-full" />
+                    </motion.span>
+                  )}
+                  <span className="relative z-10">{link.label}</span>
+                </a>
+              );
+            })}
+          </nav>
 
-      {/* Mobile Drawer — iOS Frosted Glass */}
+          {/* Right Action CTA Button */}
+          <div className="hidden md:flex items-center gap-3">
+            <button
+              onClick={onOpenBrief}
+              className="relative group overflow-hidden rounded-full px-6 py-2.5 bg-[#EE1C25] text-white font-semibold text-xs tracking-wider uppercase shadow-md active:scale-95 transition-all"
+            >
+              {/* Smooth Left-to-Right Single Color Fill on Hover */}
+              <span className="absolute inset-0 bg-[#465199] -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
+              <span className="relative z-10 flex items-center gap-1.5 font-medium">
+                <Sparkles className="w-3.5 h-3.5 text-white" />
+                <span>Start Project</span>
+                <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+              </span>
+            </button>
+          </div>
+
+          {/* Mobile Morphing Glass Hamburger Button */}
+          <div className="flex items-center gap-2 md:hidden">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? "Close Menu" : "Open Menu"}
+              aria-expanded={mobileMenuOpen}
+              className="relative w-10 h-10 rounded-full bg-white/[0.08] hover:bg-white/[0.14] backdrop-blur-xl border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] flex flex-col items-center justify-center gap-1.5 active:scale-90 transition-all cursor-pointer"
+            >
+              <motion.span
+                animate={
+                  mobileMenuOpen
+                    ? { rotate: 45, y: 4 }
+                    : { rotate: 0, y: 0 }
+                }
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="block w-5 h-[2px] bg-white rounded-full origin-center"
+              />
+              <motion.span
+                animate={
+                  mobileMenuOpen
+                    ? { rotate: -45, y: -4 }
+                    : { rotate: 0, y: 0 }
+                }
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="block w-5 h-[2px] bg-white rounded-full origin-center"
+              />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Full-Screen Cinematic Mobile Drawer (iPhone Liquid Glass Curtain) */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden mx-4 mt-2 rounded-2xl bg-[#08090E]/90 backdrop-blur-2xl backdrop-saturate-150 border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.65)] px-4 py-5"
+            data-lenis-prevent="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-40 md:hidden bg-[#08090E]/92 backdrop-blur-3xl backdrop-saturate-150 flex flex-col justify-between pt-24 pb-8 px-5 overflow-y-auto overscroll-contain"
           >
-            <nav className="flex flex-col gap-1.5">
-              {navLinks.map((link) => {
-                const isActive = activeLink === link.label;
-                return (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e, link)}
-                    className={`px-4 py-2.5 rounded-xl text-base font-medium transition-all active:scale-[0.98] ${
-                      isActive
-                        ? "bg-gradient-to-b from-white/20 to-white/10 border border-white/25 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]"
-                        : "text-white/75 hover:text-white hover:bg-white/[0.06]"
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                );
-              })}
-              <div className="pt-3 mt-2 border-t border-white/10 flex flex-col gap-3">
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onOpenBrief();
-                  }}
-                  className="relative group overflow-hidden w-full py-3 bg-[#EE1C25] text-white font-bebas text-lg tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 active:scale-95"
+            {/* Subtle Ambient Studio Glows Inside Drawer */}
+            <div className="absolute -top-12 -left-12 w-64 h-64 bg-[#EE1C25]/15 blur-[110px] rounded-full pointer-events-none" />
+            <div className="absolute bottom-10 -right-12 w-64 h-64 bg-[#465199]/18 blur-[110px] rounded-full pointer-events-none" />
+
+            {/* Top Label + Main Editorial Links */}
+            <div className="relative z-10 flex flex-col">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.05 }}
+                className="flex items-center gap-2 mb-4 px-1"
+              >
+                <span className="w-4 h-[2px] bg-[#EE1C25]" />
+                <span className="text-[10px] font-mono font-bold uppercase tracking-[0.24em] text-[#EE1C25]">
+                  STUDIO NAVIGATION
+                </span>
+              </motion.div>
+
+              <nav className="flex flex-col gap-2.5">
+                {navLinks.map((link, idx) => {
+                  const isActive = activeLink === link.label;
+                  return (
+                    <motion.a
+                      key={link.label}
+                      href={link.href}
+                      onClick={(e) => handleNavClick(e, link)}
+                      initial={{ opacity: 0, y: 18 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 10 }}
+                      transition={{
+                        duration: 0.4,
+                        delay: 0.08 + idx * 0.055,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className={`group flex items-center justify-between px-4 py-3.5 rounded-2xl border transition-all active:scale-[0.98] ${isActive
+                          ? "bg-gradient-to-r from-white/16 via-white/10 to-white/[0.04] border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_30px_rgba(0,0,0,0.35)] text-white"
+                          : "bg-white/[0.03] border-white/[0.07] hover:bg-white/[0.08] text-white/80 hover:text-white"
+                        }`}
+                    >
+                      <div className="flex items-center gap-3.5">
+                        <span
+                          className={`text-xs font-mono font-bold tracking-widest ${isActive ? "text-[#EE1C25]" : "text-neutral-500"
+                            }`}
+                        >
+                          {link.num}
+                        </span>
+                        <span className="font-bebas text-3xl tracking-wider uppercase leading-none">
+                          {link.label}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        {isActive && (
+                          <span className="w-2 h-2 rounded-full bg-[#EE1C25]" />
+                        )}
+                        <ArrowUpRight
+                          className={`w-4 h-4 transition-transform duration-200 ${isActive
+                              ? "text-white"
+                              : "text-neutral-500 group-hover:text-white"
+                            }`}
+                        />
+                      </div>
+                    </motion.a>
+                  );
+                })}
+              </nav>
+            </div>
+
+            {/* Bottom CTA & Quick Connect Bar */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 10 }}
+              transition={{ duration: 0.4, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 pt-5 mt-6 border-t border-white/10 space-y-3"
+            >
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenBrief();
+                }}
+                className="relative group overflow-hidden w-full py-3.5 bg-[#EE1C25] text-white font-bebas text-xl tracking-wider rounded-2xl transition-all flex items-center justify-center gap-2 active:scale-[0.98] shadow-xl shadow-red-950/40"
+              >
+                <span className="absolute inset-0 bg-[#465199] -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
+                <span className="relative z-10 flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-white" />
+                  <span>START A PROJECT NOW</span>
+                </span>
+              </button>
+
+              {/* Direct Call, WhatsApp & Instagram Quick Links */}
+              <div className="grid grid-cols-3 gap-2">
+                <a
+                  href="tel:+919131062965"
+                  className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/[0.06] border border-white/10 text-white text-xs font-medium active:scale-95 transition-all"
                 >
-                  <span className="absolute inset-0 bg-[#465199] -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
-                  <span className="relative z-10 flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-white" />
-                    <span>START A PROJECT NOW</span>
-                  </span>
-                </button>
+                  <Phone className="w-3.5 h-3.5 text-[#EE1C25]" />
+                  <span>Call</span>
+                </a>
+                <a
+                  href="https://wa.me/919131062965"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium active:scale-95 transition-all"
+                >
+                  <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
+                  <span>WhatsApp</span>
+                </a>
+                <a
+                  href="https://www.instagram.com/motionmedia.indore/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/[0.06] border border-white/10 text-white text-xs font-medium active:scale-95 transition-all"
+                >
+                  <InstagramIcon className="w-3.5 h-3.5 text-[#EE1C25]" />
+                  <span>Insta</span>
+                </a>
               </div>
-            </nav>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 };

@@ -7,7 +7,7 @@ import { ScrollExpandVideo } from "@/components/ScrollExpandVideo";
 import { MarqueeTicker } from "@/components/MarqueeTicker";
 import { ServicesGrid } from "@/components/ServicesGrid";
 import GsapHorizontalScroll from "@/components/GsapHorizontalScroll";
-import { TeamSection } from "@/components/TeamSection";
+import { TeamOrbitSection } from "@/components/TeamOrbitSection";
 import { FAQSection } from "@/components/FAQSection";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { Footer } from "@/components/Footer";
@@ -62,14 +62,14 @@ export default function Home() {
           onOpenBrief={() => handleOpenBrief()}
         />
 
-        {/* Team Behind Motion Media */}
-        <TeamSection />
+        {/* Client Reviews Carousel */}
+        <ReviewsSection />
+
+        {/* Interactive Rotating 4-Member Crew Orbit */}
+        <TeamOrbitSection />
 
         {/* FAQ Section */}
         <FAQSection />
-
-        {/* Client Reviews Carousel */}
-        <ReviewsSection />
 
         {/* Footer */}
         <Footer />

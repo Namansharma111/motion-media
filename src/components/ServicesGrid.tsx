@@ -36,7 +36,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBrief }) => {
       id: "doctors-branding",
       title: "DOCTORS PERSONAL BRANDING",
       subtitle: "Clinical Authority · Medical Reels · High Patient Trust",
-      tag: "HEALTHCARE & DOCTORS",
+      tag: "FOR DOCTORS",
       metric: "4.2x Patient Inquiries",
       googleRating: "4.9/5",
       reviewCount: "Google Reviews",
@@ -59,7 +59,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBrief }) => {
       id: "media-production",
       title: "MEDIA PRODUCTION",
       subtitle: "Cinema 4K Commercials · Product Shoots · Viral Ads",
-      tag: "COMMERCIAL PRODUCTION",
+      tag: "BRAND FILMS",
       metric: "120M+ Views Delivered",
       googleRating: "4.9/5",
       reviewCount: "Google Reviews",
@@ -135,18 +135,18 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBrief }) => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/85 via-42% to-transparent z-0 pointer-events-none" />
 
                 {/* Top Badge Row */}
-                <div className="relative z-10 flex items-center justify-between gap-3">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/65 border border-white/20 backdrop-blur-md text-[11px] font-mono font-bold tracking-wider uppercase text-white shadow-lg">
-                    <Icon className="w-3.5 h-3.5 text-white" />
+                <div className="relative z-10 flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-black/65 border border-white/20 backdrop-blur-md text-[10px] sm:text-[11px] font-mono font-bold tracking-wider uppercase text-white shadow-lg whitespace-nowrap shrink-0">
+                    <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white shrink-0" />
                     <span>{practice.tag}</span>
                   </div>
 
                   {/* Google Verified Review Badge */}
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/75 border border-white/20 backdrop-blur-md text-xs font-sans text-white shadow-lg">
-                    <GoogleIcon className="w-3.5 h-3.5" />
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[#FBBC04] text-xs tracking-tighter">★★★★★</span>
-                      <span className="font-bold text-white text-[11px]">{practice.googleRating}</span>
+                  <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-black/75 border border-white/20 backdrop-blur-md text-xs font-sans text-white shadow-lg whitespace-nowrap shrink-0">
+                    <GoogleIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                    <div className="flex items-center gap-1 sm:gap-1.5">
+                      <span className="text-[#FBBC04] text-[10px] sm:text-xs tracking-tighter">★★★★★</span>
+                      <span className="font-bold text-white text-[10px] sm:text-[11px]">{practice.googleRating}</span>
                       <span className="text-neutral-300 text-[10px] hidden sm:inline">{practice.reviewCount}</span>
                     </div>
                   </div>

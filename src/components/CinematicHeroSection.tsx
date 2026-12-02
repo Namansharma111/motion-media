@@ -54,11 +54,11 @@ export const CinematicHeroSection: React.FC<CinematicHeroSectionProps> = ({
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-md mb-6 sm:mb-8"
+            className="inline-flex items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-md mb-6 sm:mb-8 max-w-full"
           >
-            <span className="w-2 h-2 rounded-full bg-[#F01419] animate-pulse shrink-0" />
-            <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-300 font-semibold">
-              VIDEO PRODUCTION • PERSONAL BRANDING • CREATIVE STORYTELLING
+            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#F01419] animate-pulse shrink-0" />
+            <span className="text-[9px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.2em] text-neutral-300 font-semibold whitespace-nowrap">
+              VIDEO • BRANDING • STORYTELLING
             </span>
           </motion.div>
 

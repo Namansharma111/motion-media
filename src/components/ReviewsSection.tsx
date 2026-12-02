@@ -108,6 +108,9 @@ export const ReviewsSection: React.FC = () => {
   const [virtualIndex, setVirtualIndex] = useState(TOTAL);
   const [isDragging, setIsDragging] = useState(false);
 
+  const virtualIndexRef = useRef(TOTAL);
+  const isPausedRef = useRef(false);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dragState = useRef({
     isDown: false,
     hasDragged: false,
@@ -179,6 +182,7 @@ export const ReviewsSection: React.FC = () => {
         left: targetLeft,
         behavior,
       });
+      virtualIndexRef.current = vIdx;
       setVirtualIndex(vIdx);
     },
     [getTargetLeftForIndex]
@@ -190,13 +194,41 @@ export const ReviewsSection: React.FC = () => {
     const raf = requestAnimationFrame(() => {
       const target = getTargetLeftForIndex(TOTAL);
       silentJump(target);
+      virtualIndexRef.current = TOTAL;
       setVirtualIndex(TOTAL);
     });
     return () => {
       cancelAnimationFrame(raf);
       if (smoothTimerRef.current) clearTimeout(smoothTimerRef.current);
+      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
     };
   }, [getTargetLeftForIndex, silentJump]);
+
+  // Auto-advance reviews infinitely every 3.2s when not hovered or touched
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (
+        isPausedRef.current ||
+        dragState.current.isDown ||
+        (typeof document !== "undefined" && document.hidden)
+      ) {
+        return;
+      }
+
+      const container = trackRef.current;
+      const setWidth = getSetWidth();
+      if (!container || setWidth <= 0) return;
+
+      let baseIdx = virtualIndexRef.current;
+      if (baseIdx >= TOTAL * 3 - 3) {
+        silentJump(container.scrollLeft - setWidth);
+        baseIdx -= TOTAL;
+      }
+      scrollToVirtualIndex(baseIdx + 1, "smooth");
+    }, 3200);
+
+    return () => clearInterval(interval);
+  }, [getSetWidth, scrollToVirtualIndex, silentJump]);
 
   // Find closest card to active anchor & silently wrap if entering outer clone edges
   const handleScroll = () => {
@@ -238,16 +270,19 @@ export const ReviewsSection: React.FC = () => {
     if (setWidth > 0 && !isSmoothScrollingRef.current) {
       if (closestIdx <= 2) {
         silentJump(container.scrollLeft + setWidth);
+        virtualIndexRef.current = closestIdx + TOTAL;
         setVirtualIndex(closestIdx + TOTAL);
         return;
       }
       if (closestIdx >= TOTAL * 3 - 3) {
         silentJump(container.scrollLeft - setWidth);
+        virtualIndexRef.current = closestIdx - TOTAL;
         setVirtualIndex(closestIdx - TOTAL);
         return;
       }
     }
 
+    virtualIndexRef.current = closestIdx;
     setVirtualIndex(closestIdx);
   };
 
@@ -399,8 +434,28 @@ export const ReviewsSection: React.FC = () => {
         </motion.div>
       </div>
 
-      {/* Horizontal X-Axis Infinite Swipeable Carousel */}
-      <motion.div {...fadeUpItem(1)} className="relative z-10">
+      {/* Horizontal X-Axis Infinite Auto-Sliding & Swipeable Carousel */}
+      <motion.div
+        {...fadeUpItem(1)}
+        onMouseEnter={() => {
+          if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+          isPausedRef.current = true;
+        }}
+        onMouseLeave={() => {
+          isPausedRef.current = false;
+        }}
+        onTouchStart={() => {
+          if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+          isPausedRef.current = true;
+        }}
+        onTouchEnd={() => {
+          if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+          resumeTimerRef.current = setTimeout(() => {
+            isPausedRef.current = false;
+          }, 2000);
+        }}
+        className="relative z-10"
+      >
         <div
           ref={trackRef}
           onScroll={handleScroll}
