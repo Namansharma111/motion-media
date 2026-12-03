@@ -108,7 +108,7 @@ export const CreativeCalculator: React.FC<CreativeCalculatorProps> = ({
       className="py-24 bg-[#FAFAFC] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Section Header */}
         <div ref={headerRef} className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="font-bebas text-5xl sm:text-7xl text-slate-950 uppercase tracking-tight">
@@ -124,10 +124,10 @@ export const CreativeCalculator: React.FC<CreativeCalculatorProps> = ({
           ref={calcCardRef}
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-xl"
         >
-          
+
           {/* Controls Column */}
           <div className="lg:col-span-7 space-y-8">
-            
+
             {/* 1. Service Selection */}
             <div>
               <label className="block text-xs font-mono uppercase tracking-wider text-slate-500 mb-3 font-semibold">
@@ -138,11 +138,10 @@ export const CreativeCalculator: React.FC<CreativeCalculatorProps> = ({
                   <button
                     key={key}
                     onClick={() => setServiceType(key)}
-                    className={`p-4 rounded-xl border text-left font-bebas text-lg tracking-wide transition-all ${
-                      serviceType === key
+                    className={`p-4 rounded-xl border text-left font-bebas text-lg tracking-wide transition-all ${serviceType === key
                         ? "bg-[#EE1C25] border-[#EE1C25] text-white shadow-md"
                         : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100 hover:border-slate-300"
-                    }`}
+                      }`}
                   >
                     {val.name}
                   </button>
@@ -165,11 +164,10 @@ export const CreativeCalculator: React.FC<CreativeCalculatorProps> = ({
                   <button
                     key={item.id}
                     onClick={() => setDuration(item.id)}
-                    className={`py-3 px-3 rounded-xl border text-center font-bebas text-base tracking-wide transition-all ${
-                      duration === item.id
+                    className={`py-3 px-3 rounded-xl border text-center font-bebas text-base tracking-wide transition-all ${duration === item.id
                         ? "bg-[#465199] border-[#465199] text-white shadow-md"
                         : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100 hover:border-slate-300"
-                    }`}
+                      }`}
                   >
                     {item.label}
                   </button>
@@ -192,11 +190,10 @@ export const CreativeCalculator: React.FC<CreativeCalculatorProps> = ({
                     <div className="text-xs text-slate-500 font-light">Exported for Instagram, YouTube, TikTok & Web</div>
                   </div>
                   <div
-                    className={`w-6 h-6 rounded-md flex items-center justify-center border ${
-                      formatCount === "all"
+                    className={`w-6 h-6 rounded-md flex items-center justify-center border ${formatCount === "all"
                         ? "bg-[#EE1C25] border-[#EE1C25] text-white"
                         : "border-slate-300 bg-white"
-                    }`}
+                      }`}
                   >
                     {formatCount === "all" && <CheckCircle2 className="w-4 h-4" />}
                   </div>
@@ -214,9 +211,8 @@ export const CreativeCalculator: React.FC<CreativeCalculatorProps> = ({
                     <div className="text-xs text-slate-500 font-light">Skip the standard queue and start within 2 hours</div>
                   </div>
                   <div
-                    className={`w-6 h-6 rounded-md flex items-center justify-center border ${
-                      rushOrder ? "bg-[#465199] border-[#465199] text-white" : "border-slate-300 bg-white"
-                    }`}
+                    className={`w-6 h-6 rounded-md flex items-center justify-center border ${rushOrder ? "bg-[#465199] border-[#465199] text-white" : "border-slate-300 bg-white"
+                      }`}
                   >
                     {rushOrder && <CheckCircle2 className="w-4 h-4" />}
                   </div>

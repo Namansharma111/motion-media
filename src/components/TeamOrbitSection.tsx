@@ -52,7 +52,18 @@ const crewMembers: CrewMember[] = [
     image: "/images/common.png",
     accentColor: "#465199",
   },
+  {
+    id: "amit",
+    num: "05",
+    name: "AMIT",
+    role: "Videographer",
+    image: "/images/common.png",
+    accentColor: "#EE1C25",
+  },
 ];
+
+const TOTAL_CREW = crewMembers.length;
+const STEP_DEG = 360 / TOTAL_CREW;
 
 interface OrbitMemberNodeProps {
   member: CrewMember;
@@ -73,8 +84,8 @@ const OrbitMemberNode: React.FC<OrbitMemberNodeProps> = ({
   isActive,
   onSelect,
 }) => {
-  // Position 01 at Bottom (180°), 02 Right (90°), 03 Top (0°), 04 Left (270°)
-  const baseAngle = 180 - index * 90;
+  // Evenly space all crew members around the 360° orbit starting with 01 at Bottom (180°)
+  const baseAngle = 180 - index * STEP_DEG;
 
   const x = useTransform(rotation, (r) => {
     const rad = ((baseAngle + r) * Math.PI) / 180;
@@ -197,7 +208,8 @@ export const TeamOrbitSection: React.FC = () => {
   }, []);
 
   const syncActiveMember = (rotDeg: number) => {
-    const normalized = ((Math.round(rotDeg / 90) % 4) + 4) % 4;
+    const normalized =
+      ((Math.round(rotDeg / STEP_DEG) % TOTAL_CREW) + TOTAL_CREW) % TOTAL_CREW;
     setActiveIndex(normalized);
   };
 
@@ -205,12 +217,14 @@ export const TeamOrbitSection: React.FC = () => {
   const rotateToMember = (targetIdx: number) => {
     animRef.current?.stop();
     const current = rotation.get();
-    const currentMod = ((Math.round(current / 90) % 4) + 4) % 4;
+    const currentMod =
+      ((Math.round(current / STEP_DEG) % TOTAL_CREW) + TOTAL_CREW) % TOTAL_CREW;
     let deltaSlots = targetIdx - currentMod;
-    if (deltaSlots > 2) deltaSlots -= 4;
-    if (deltaSlots < -2) deltaSlots += 4;
+    if (deltaSlots > TOTAL_CREW / 2) deltaSlots -= TOTAL_CREW;
+    if (deltaSlots < -TOTAL_CREW / 2) deltaSlots += TOTAL_CREW;
 
-    const targetAngle = Math.round(current / 90) * 90 + deltaSlots * 90;
+    const targetAngle =
+      Math.round(current / STEP_DEG) * STEP_DEG + deltaSlots * STEP_DEG;
     setActiveIndex(targetIdx);
     animRef.current = animate(rotation, targetAngle, {
       type: "spring",
@@ -285,7 +299,7 @@ export const TeamOrbitSection: React.FC = () => {
 
     // Add gentle momentum projection from release velocity before snapping to nearest slot
     const projected = rotation.get() + d.velocityX * 70;
-    const snapped = Math.round(projected / 90) * 90;
+    const snapped = Math.round(projected / STEP_DEG) * STEP_DEG;
     syncActiveMember(snapped);
     animRef.current = animate(rotation, snapped, {
       type: "spring",
@@ -329,12 +343,12 @@ export const TeamOrbitSection: React.FC = () => {
               <span className="text-[#EE1C25]">MOTION MEDIA</span>
             </h2>
             <p className="mt-1 sm:mt-2 text-[9.5px] sm:text-xs text-neutral-400 font-sans font-light leading-tight">
-              <span className="sm:hidden">Crew of four</span>
+              <span className="sm:hidden">Crew of five</span>
               <span className="hidden sm:inline">Directors, marketers &amp; visual storytellers</span>
             </p>
           </div>
 
-          {/* 4 Orbiting Crew PNG Characters */}
+          {/* 5 Orbiting Crew PNG Characters */}
           {crewMembers.map((member, idx) => (
             <OrbitMemberNode
               key={member.id}
