@@ -29,8 +29,8 @@ import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { ProjectBriefModal } from "./ProjectBriefModal";
 import { SmoothScroll } from "./SmoothScroll";
-import { WhatsAppIcon } from "./WhatsAppIcon";
 import { InstagramIcon } from "./InstagramIcon";
+import { ProjectBriefSection } from "./ProjectBriefSection";
 import { fadeUpHeader, fadeUpItem } from "./revealMotion";
 
 interface StatItem {
@@ -703,60 +703,8 @@ export const AboutPageClient: React.FC = () => {
           </div>
         </section>
 
-        {/* 6. CLOSING STUDIO CTA BANNER */}
-        <section className="py-16 sm:py-20 bg-[#08090E] relative overflow-hidden">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <motion.div
-              {...fadeUpHeader}
-              className="relative rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-[#141728] via-[#0E101B] to-[#130B10] border border-white/15 text-center overflow-hidden shadow-[0_30px_80px_-25px_rgba(0,0,0,0.85)]"
-            >
-              <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  background:
-                    "radial-gradient(420px 200px at 20% 20%, rgba(238, 28, 37, 0.16), transparent 72%), radial-gradient(420px 200px at 80% 80%, rgba(70, 81, 153, 0.2), transparent 72%)",
-                }}
-              />
-
-              <div className="relative z-10 max-w-2xl mx-auto">
-                <span className="inline-block text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#EE1C25] mb-3">
-                  NEXT CHAPTER STARTS HERE
-                </span>
-                <h2 className="font-bebas text-4xl sm:text-6xl text-white uppercase tracking-tight leading-[0.95]">
-                  READY TO BUILD YOUR{" "}
-                  <span className="text-[#EE1C25]">BRAND LEGACY?</span>
-                </h2>
-                <p className="mt-3 text-sm sm:text-base text-neutral-300 font-light leading-relaxed">
-                  Whether you&apos;re a doctor scaling patient trust or a brand ready for high-converting films &amp; Meta campaigns — let&apos;s plan your first shoot.
-                </p>
-
-                <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
-                  <button
-                    onClick={() => setBriefOpen(true)}
-                    className="relative group overflow-hidden rounded-full px-7 py-3.5 bg-[#EE1C25] text-white font-semibold text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-red-950/40 active:scale-95 transition-all cursor-pointer"
-                  >
-                    <span className="absolute inset-0 bg-[#465199] -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
-                    <span className="relative z-10 flex items-center gap-2">
-                      <Sparkles className="w-4 h-4" />
-                      <span>Start a Project</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </span>
-                  </button>
-
-                  <a
-                    href="https://wa.me/919131062965"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-emerald-500/12 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all active:scale-95"
-                  >
-                    <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
-                    <span>WhatsApp Studio</span>
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
+        {/* 6. PROJECT BRIEF CONTACT SECTION */}
+        <ProjectBriefSection />
 
         <Footer />
 

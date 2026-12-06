@@ -11,6 +11,7 @@ import { BrandsMarqueeSection } from "@/components/BrandsMarqueeSection";
 import { TeamOrbitSection } from "@/components/TeamOrbitSection";
 import { FAQSection } from "@/components/FAQSection";
 import { ReviewsSection } from "@/components/ReviewsSection";
+import { ProjectBriefSection } from "@/components/ProjectBriefSection";
 import { Footer } from "@/components/Footer";
 import { ShowreelModal } from "@/components/ShowreelModal";
 import { ProjectBriefModal } from "@/components/ProjectBriefModal";
@@ -74,6 +75,9 @@ export default function Home() {
 
         {/* FAQ Section */}
         <FAQSection />
+
+        {/* Project Brief Contact Form Section */}
+        <ProjectBriefSection />
 
         {/* Footer */}
         <Footer />
