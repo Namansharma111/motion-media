@@ -537,6 +537,7 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
         travelled: number;
       };
       ready: boolean;
+      suppressed: boolean;
       bursts: [number, number][];
       active: number;
       time: number;
@@ -552,6 +553,7 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       pointer: { x: 0, y: 0, inside: false },
       emitter: { x: 0, y: 0, vx: 0, vy: 0, px: 0, py: 0, travelled: 0 },
       ready: false,
+      suppressed: false,
       bursts: [],
       active: -Infinity,
       time: 0,
@@ -1103,7 +1105,14 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
         resizePending = false;
         applyResize();
       }
-      if (!alive || !visible || document.hidden) return;
+      if (!alive || !visible || document.hidden || state.suppressed) {
+        if (state.suppressed) {
+          clearTargets();
+          blank();
+          last = 0;
+        }
+        return;
+      }
       const s = settingsRef.current;
       const dt = last ? Math.min(1 / 30, (now - last) / 1000) : 1 / 60;
       last = now;
@@ -1142,7 +1151,29 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       wake();
     };
 
+    const isSuppressed = (event: PointerEvent) => {
+      const target = event.target;
+      return (
+        target instanceof Element &&
+        Boolean(target.closest('[data-no-glow-cursor="true"]'))
+      );
+    };
+
     const onPointerMove = (event: PointerEvent) => {
+      if (isSuppressed(event)) {
+        state.suppressed = true;
+        if (state.pointer.inside || state.ready) {
+          state.pointer.inside = false;
+          state.ready = false;
+          state.bursts.length = 0;
+          clearTargets();
+          blank();
+          last = 0;
+        }
+        return;
+      }
+      state.suppressed = false;
+
       const rect = container.getBoundingClientRect();
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
@@ -1172,7 +1203,7 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
 
     const onPointerDown = (event: PointerEvent) => {
       const s = settingsRef.current;
-      if (!s.clickBurst || !s.enabled) return;
+      if (!s.clickBurst || !s.enabled || isSuppressed(event)) return;
       const rect = container.getBoundingClientRect();
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;

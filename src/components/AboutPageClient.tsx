@@ -31,6 +31,7 @@ import { ProjectBriefModal } from "./ProjectBriefModal";
 import { SmoothScroll } from "./SmoothScroll";
 import { InstagramIcon } from "./InstagramIcon";
 import { ProjectBriefSection } from "./ProjectBriefSection";
+import DitherVeil from "./DitherVeil";
 import { fadeUpHeader, fadeUpItem } from "./revealMotion";
 
 interface StatItem {
@@ -191,7 +192,7 @@ export const AboutPageClient: React.FC = () => {
         <Navbar onOpenBrief={() => setBriefOpen(true)} />
 
         {/* 1. CINEMATIC HERO BANNER */}
-        <section className="relative pt-28 sm:pt-36 pb-16 sm:pb-24 bg-[#08090E] overflow-hidden border-b border-white/10">
+        <section className="relative pt-28 sm:pt-32 pb-16 sm:pb-20 lg:pt-20 lg:pb-8 lg:min-h-[100dvh] lg:flex lg:items-center bg-[#08090E] overflow-hidden border-b border-white/10">
           {/* Subtle Monochrome Grid */}
           <div
             className="absolute inset-0 opacity-[0.04] pointer-events-none"
@@ -202,17 +203,17 @@ export const AboutPageClient: React.FC = () => {
             }}
           />
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left Column: Hero Content */}
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                className="lg:col-span-7"
+                className="lg:col-span-6"
               >
                 {/* Breadcrumb / Back pill */}
-                <div className="flex flex-wrap items-center gap-3 mb-6">
+                <div className="flex flex-wrap items-center gap-3 mb-5 lg:mb-4">
                   <Link
                     href="/"
                     className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/12 text-xs font-mono uppercase tracking-wider text-neutral-300 hover:text-white transition-colors"
@@ -260,24 +261,33 @@ export const AboutPageClient: React.FC = () => {
                 </div>
               </motion.div>
 
-              {/* Right Column: Plain Transparent 3D Studio Visual */}
+              {/* Right Column: Interactive DitherVeil 3D Visual */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                initial={{ opacity: 0, scale: 0.96, y: 16 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-                className="lg:col-span-5 relative flex items-center justify-center"
+                className="lg:col-span-6 relative w-full h-[380px] sm:h-[460px] lg:h-[min(560px,calc(100dvh-110px))] xl:h-[min(620px,calc(100dvh-110px))]"
               >
-                <motion.div
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                  className="relative z-10 w-full flex justify-center"
-                >
-                  <img
-                    src="/images/right-about.png"
-                    alt="Motion Media 3D Creative Visual"
-                    className="w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[460px] h-auto object-contain select-none pointer-events-none"
-                  />
-                </motion.div>
+                <DitherVeil
+                  src="https://images.unsplash.com/photo-1737071371043-761e02b1ef95?q=80&w=1400&auto=format&fit=crop"
+                  pattern="floyd"
+                  pixelSize={2}
+                  inkColor="#08090E"
+                  paperColor="#f4f1ea"
+                  revealRadius={200}
+                  softness={0.6}
+                  linger={1}
+                  fit="contain"
+                  rimColor="#a78bfa"
+                  palette="duotone"
+                  levels={2}
+                  contrast={1.15}
+                  brightness={0}
+                  rim={0}
+                  reverse={false}
+                  wander={false}
+                  clickBurst
+                />
               </motion.div>
             </div>
           </div>
