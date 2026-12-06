@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { BrandLogo } from "./BrandLogo";
 import { Sparkles, ArrowUpRight, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -16,23 +18,31 @@ interface NavbarProps {
 }
 
 const navLinks = [
-  { num: "01", label: "Home", href: "#home", targetId: "home", opensBrief: false },
-  { num: "02", label: "About", href: "#team", targetId: "team", opensBrief: false },
-  { num: "03", label: "Services", href: "#services", targetId: "services", opensBrief: false },
-  { num: "04", label: "Contact", href: "#contact", targetId: "", opensBrief: true },
+  { num: "01", label: "Home", href: "/", targetId: "home", opensBrief: false, route: "/" },
+  { num: "02", label: "About", href: "/about", targetId: "", opensBrief: false, route: "/about" },
+  { num: "03", label: "Services", href: "/#services", targetId: "services", opensBrief: false, route: "/" },
+  { num: "04", label: "Contact", href: "#contact", targetId: "", opensBrief: true, route: "" },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({
   onOpenBrief,
 }) => {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isAbout = pathname === "/about";
+
   const [scrolled, setScrolled] = useState(false);
   const [visible, setVisible] = useState(true);
-  const [activeLink, setActiveLink] = useState("Home");
+  const [activeLink, setActiveLink] = useState(isAbout ? "About" : "Home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navLockUntilRef = useRef(0);
 
   // Lock background page scroll while mobile full-screen menu is open
   useScrollLock(mobileMenuOpen);
+
+  useEffect(() => {
+    setActiveLink(isAbout ? "About" : "Home");
+  }, [isAbout]);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -42,8 +52,8 @@ export const Navbar: React.FC<NavbarProps> = ({
       const currentScrollY = window.scrollY;
       setScrolled(currentScrollY > 40);
 
-      // Update active nav item based on current scroll position (unless locked briefly after click)
-      if (Date.now() > navLockUntilRef.current) {
+      // Update active nav item based on current scroll position when on Home
+      if (isHome && Date.now() > navLockUntilRef.current) {
         let currentSection = "Home";
         let closestTop = -Infinity;
         const threshold = window.innerHeight * 0.35;
@@ -60,6 +70,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           }
         }
         setActiveLink(currentSection);
+      } else if (isAbout) {
+        setActiveLink("About");
       }
 
       if (mobileMenuOpen) {
@@ -97,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, isHome, isAbout]);
 
   // Close mobile drawer on Escape key or when resizing to desktop width
   useEffect(() => {
@@ -120,17 +132,27 @@ export const Navbar: React.FC<NavbarProps> = ({
     e: React.MouseEvent<HTMLAnchorElement>,
     item: (typeof navLinks)[number]
   ) => {
+    if (item.opensBrief) {
+      e.preventDefault();
+      setActiveLink(item.label);
+      setMobileMenuOpen(false);
+      navLockUntilRef.current = Date.now() + 750;
+      onOpenBrief();
+      return;
+    }
+
+    // Navigate via Next.js Link when targeting another route (e.g. /about or back to / from /about)
+    if (!isHome || item.href === "/about") {
+      setMobileMenuOpen(false);
+      return;
+    }
+
     e.preventDefault();
     setActiveLink(item.label);
     setMobileMenuOpen(false);
     navLockUntilRef.current = Date.now() + 750;
 
-    if (item.opensBrief) {
-      onOpenBrief();
-      return;
-    }
-
-    const target = document.getElementById(item.targetId);
+    const target = item.targetId ? document.getElementById(item.targetId) : null;
     if (target) {
       const lenis = (
         window as unknown as {
@@ -159,19 +181,19 @@ export const Navbar: React.FC<NavbarProps> = ({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Brand Logo */}
-          <a
-            href="#home"
+          <Link
+            href="/"
             onClick={(e) => handleNavClick(e, navLinks[0])}
           >
             <BrandLogo darkText={false} />
-          </a>
+          </Link>
 
           {/* Desktop Navigation Links — iPhone Liquid Glass Segmented Pill */}
           <nav className="hidden md:flex items-center gap-1 bg-white/[0.07] backdrop-blur-2xl backdrop-saturate-150 p-1 rounded-full border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_12px_32px_rgba(0,0,0,0.45)]">
             {navLinks.map((link) => {
               const isActive = activeLink === link.label;
               return (
-                <a
+                <Link
                   key={link.label}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link)}
@@ -195,7 +217,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </motion.span>
                   )}
                   <span className="relative z-10">{link.label}</span>
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -281,10 +303,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {navLinks.map((link, idx) => {
                   const isActive = activeLink === link.label;
                   return (
-                    <motion.a
+                    <motion.div
                       key={link.label}
-                      href={link.href}
-                      onClick={(e) => handleNavClick(e, link)}
                       initial={{ opacity: 0, y: 18 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
@@ -293,35 +313,40 @@ export const Navbar: React.FC<NavbarProps> = ({
                         delay: 0.08 + idx * 0.055,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className={`group flex items-center justify-between px-4 py-3.5 rounded-2xl border transition-all active:scale-[0.98] ${isActive
-                          ? "bg-gradient-to-r from-white/16 via-white/10 to-white/[0.04] border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_30px_rgba(0,0,0,0.35)] text-white"
-                          : "bg-white/[0.03] border-white/[0.07] hover:bg-white/[0.08] text-white/80 hover:text-white"
-                        }`}
                     >
-                      <div className="flex items-center gap-3.5">
-                        <span
-                          className={`text-xs font-mono font-bold tracking-widest ${isActive ? "text-[#EE1C25]" : "text-neutral-500"
-                            }`}
-                        >
-                          {link.num}
-                        </span>
-                        <span className="font-bebas text-3xl tracking-wider uppercase leading-none">
-                          {link.label}
-                        </span>
-                      </div>
+                      <Link
+                        href={link.href}
+                        onClick={(e) => handleNavClick(e, link)}
+                        className={`group flex items-center justify-between px-4 py-3.5 rounded-2xl border transition-all active:scale-[0.98] ${isActive
+                            ? "bg-gradient-to-r from-white/16 via-white/10 to-white/[0.04] border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_30px_rgba(0,0,0,0.35)] text-white"
+                            : "bg-white/[0.03] border-white/[0.07] hover:bg-white/[0.08] text-white/80 hover:text-white"
+                          }`}
+                      >
+                        <div className="flex items-center gap-3.5">
+                          <span
+                            className={`text-xs font-mono font-bold tracking-widest ${isActive ? "text-[#EE1C25]" : "text-neutral-500"
+                              }`}
+                          >
+                            {link.num}
+                          </span>
+                          <span className="font-bebas text-3xl tracking-wider uppercase leading-none">
+                            {link.label}
+                          </span>
+                        </div>
 
-                      <div className="flex items-center gap-2">
-                        {isActive && (
-                          <span className="w-2 h-2 rounded-full bg-[#EE1C25]" />
-                        )}
-                        <ArrowUpRight
-                          className={`w-4 h-4 transition-transform duration-200 ${isActive
-                              ? "text-white"
-                              : "text-neutral-500 group-hover:text-white"
-                            }`}
-                        />
-                      </div>
-                    </motion.a>
+                        <div className="flex items-center gap-2">
+                          {isActive && (
+                            <span className="w-2 h-2 rounded-full bg-[#EE1C25]" />
+                          )}
+                          <ArrowUpRight
+                            className={`w-4 h-4 transition-transform duration-200 ${isActive
+                                ? "text-white"
+                                : "text-neutral-500 group-hover:text-white"
+                              }`}
+                          />
+                        </div>
+                      </Link>
+                    </motion.div>
                   );
                 })}
               </nav>

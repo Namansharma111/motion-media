@@ -7,6 +7,7 @@ import { ScrollExpandVideo } from "@/components/ScrollExpandVideo";
 import { MarqueeTicker } from "@/components/MarqueeTicker";
 import { ServicesGrid } from "@/components/ServicesGrid";
 import GsapHorizontalScroll from "@/components/GsapHorizontalScroll";
+import { BrandsMarqueeSection } from "@/components/BrandsMarqueeSection";
 import { TeamOrbitSection } from "@/components/TeamOrbitSection";
 import { FAQSection } from "@/components/FAQSection";
 import { ReviewsSection } from "@/components/ReviewsSection";
@@ -65,7 +66,10 @@ export default function Home() {
         {/* Client Reviews Carousel */}
         <ReviewsSection />
 
-        {/* Interactive Rotating 4-Member Crew Orbit */}
+        {/* Continuous Opposing-Motion Partner Brands Marquee */}
+        <BrandsMarqueeSection />
+
+        {/* Interactive Rotating 5-Member Crew Orbit */}
         <TeamOrbitSection />
 
         {/* FAQ Section */}

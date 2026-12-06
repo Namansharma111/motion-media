@@ -25,7 +25,8 @@ const crewMembers: CrewMember[] = [
     num: "01",
     name: "ABHISHEK",
     role: "Founder",
-    image: "/images/common.png",
+    image:
+      "https://wallpapers.com/images/hd/professional-profile-pictures-1168-x-1164-394dus1go9limvka.jpg",
     accentColor: "#EE1C25",
   },
   {
@@ -33,7 +34,8 @@ const crewMembers: CrewMember[] = [
     num: "02",
     name: "MUSKAN",
     role: "Social Media Manager",
-    image: "/images/common.png",
+    image:
+      "https://t3.ftcdn.net/jpg/03/35/96/54/360_F_335965460_jFVoz8cEmx6G9GvpxOsrW4dgaYI858he.jpg",
     accentColor: "#465199",
   },
   {
@@ -41,7 +43,8 @@ const crewMembers: CrewMember[] = [
     num: "03",
     name: "SOURABH",
     role: "Editor",
-    image: "/images/common.png",
+    image:
+      "https://img.magnific.com/free-photo/portrait-fashionable-boy-against-yellow-background_23-2148184835.jpg?semt=ais_hybrid&w=740&q=80",
     accentColor: "#EE1C25",
   },
   {
@@ -49,7 +52,8 @@ const crewMembers: CrewMember[] = [
     num: "04",
     name: "JASPREET",
     role: "Performance Marketer",
-    image: "/images/common.png",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUwTt9VA3VxqX7KikNKEIGmHWumL41XGyCJvYezOk2zUVU_jx7kSfCOCQI&s=10",
     accentColor: "#465199",
   },
   {
@@ -57,7 +61,8 @@ const crewMembers: CrewMember[] = [
     num: "05",
     name: "AMIT",
     role: "Videographer",
-    image: "/images/common.png",
+    image:
+      "https://cdn-useast1.kapwing.com/static/templates/clubhouse-colored-background-profile-picture-maker-regular-c5d60273.webp",
     accentColor: "#EE1C25",
   },
 ];
@@ -125,19 +130,27 @@ const OrbitMemberNode: React.FC<OrbitMemberNodeProps> = ({
         onSelect();
       }}
     >
-      {/* Clean Frameless Full-Body Transparent PNG Character */}
+      {/* Circular Studio Profile Picture */}
       <div className="relative flex flex-col items-center">
-        <div className="relative h-24 sm:h-36 md:h-40 w-auto flex items-end justify-center">
+        <div
+          className={`relative w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-2 bg-[#0E1018] transition-colors duration-300 ${isActive
+            ? "ring-4 ring-white/[0.06]"
+            : "border-white/20 group-hover:border-white/45"
+            }`}
+          style={{
+            borderColor: isActive ? member.accentColor : undefined,
+          }}
+        >
           <img
             src={member.image}
             alt={`${member.name} — ${member.role}`}
             draggable={false}
-            className="h-full w-auto object-contain group-hover:scale-105 transition-transform duration-300 pointer-events-none"
+            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300 pointer-events-none"
           />
         </div>
 
-        {/* Subtle Natural Contact Shadow */}
-        <div className="w-10 sm:w-16 h-1.5 -mt-1 rounded-full bg-black/55 blur-[3px] pointer-events-none" />
+        {/* Subtle Ground Contact Shadow */}
+        <div className="w-10 sm:w-16 h-1.5 mt-1.5 rounded-full bg-black/50 blur-[3px] pointer-events-none" />
 
         {/* Clean Editorial Label */}
         <div className="mt-1 text-center whitespace-nowrap">

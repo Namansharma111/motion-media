@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
 import { ArrowUp, Mail, MapPin, Clock, Phone } from "lucide-react";
 import { motion } from "framer-motion";
@@ -61,13 +62,13 @@ export const Footer: React.FC = () => {
               STUDIO NAVIGATION
             </h4>
             <ul className="space-y-2 text-xs sm:text-sm">
-              <li><a href="#home" className="hover:text-[#EE1C25] transition-colors">Home</a></li>
-              <li><a href="#about" className="hover:text-[#EE1C25] transition-colors">About Studio</a></li>
-              <li><a href="#services" className="hover:text-[#EE1C25] transition-colors">Our Services</a></li>
-              <li><a href="#featured-showcase" className="hover:text-[#EE1C25] transition-colors">Crafted Productions</a></li>
-              <li><a href="#team" className="hover:text-[#EE1C25] transition-colors">Our Team</a></li>
-              <li><a href="#reviews" className="hover:text-[#EE1C25] transition-colors">Client Reviews</a></li>
-              <li><a href="#faq" className="hover:text-[#EE1C25] transition-colors">FAQs</a></li>
+              <li><Link href="/" className="hover:text-[#EE1C25] transition-colors">Home</Link></li>
+              <li><Link href="/about" className="hover:text-[#EE1C25] transition-colors">About Studio</Link></li>
+              <li><Link href="/#services" className="hover:text-[#EE1C25] transition-colors">Our Services</Link></li>
+              <li><Link href="/#featured-showcase" className="hover:text-[#EE1C25] transition-colors">Crafted Productions</Link></li>
+              <li><Link href="/#team" className="hover:text-[#EE1C25] transition-colors">Our Team</Link></li>
+              <li><Link href="/#reviews" className="hover:text-[#EE1C25] transition-colors">Client Reviews</Link></li>
+              <li><Link href="/#faq" className="hover:text-[#EE1C25] transition-colors">FAQs</Link></li>
             </ul>
           </div>
 

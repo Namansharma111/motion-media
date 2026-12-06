@@ -135,6 +135,10 @@ html.lenis, html.lenis body {
   animation-play-state: paused;
 }
 
+.brands-track {
+  contain: layout style paint;
+}
+
 /* Custom Clip Paths for Motion Graphic Shapes */
 .clip-diagonal {
   clip-path: polygon(0 0, 100% 0, 92% 100%, 0% 100%);
