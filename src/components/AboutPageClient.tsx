@@ -36,6 +36,7 @@ import { fadeUpHeader, fadeUpItem } from "./revealMotion";
 
 interface StatItem {
   value: number;
+  decimals?: number;
   suffix: string;
   label: string;
   sublabel: string;
@@ -45,15 +46,15 @@ interface StatItem {
 
 const impactStats: StatItem[] = [
   {
-    value: 5,
+    value: 8,
     suffix: "+",
     label: "Years of Experience",
-    sublabel: "Commercial production, digital direction & creator growth",
+    sublabel: "Since Dec 2018 — commercial production & growth direction",
     accent: "red",
     icon: Award,
   },
   {
-    value: 120,
+    value: 500,
     suffix: "+",
     label: "Clients Served",
     sublabel: "Leading doctors, clinics, real estate & D2C brands",
@@ -61,15 +62,16 @@ const impactStats: StatItem[] = [
     icon: Users,
   },
   {
-    value: 50,
-    suffix: "M+",
+    value: 2.5,
+    decimals: 1,
+    suffix: " Cr+",
     label: "Views Generated",
     sublabel: "High-retention reels, YouTube channels & ad funnels",
     accent: "red",
     icon: TrendingUp,
   },
   {
-    value: 1500,
+    value: 5000,
     suffix: "+",
     label: "Productions Delivered",
     sublabel: "4K studio films, podcasts, thumbnails & ad creatives",
@@ -91,18 +93,18 @@ interface JourneyMilestone {
 
 const originMilestones: JourneyMilestone[] = [
   {
-    year: "2020",
+    year: "DEC 2018",
     step: "CHAPTER 01",
     title: "ONE CAMERA. BIG CONVICTION.",
     subtitle: "Where Motion Media Started",
     description:
-      "Born in Indore inside a compact editing desk with a single cinema rig, a lighting kit, and an obsession with frame-by-frame pacing. We started by helping local founders stand out on camera without sounding scripted.",
-    highlight: "Founded in Indore",
+      "Born in Indore in December 2018 inside a compact editing desk with a single cinema rig, a lighting kit, and an obsession with frame-by-frame pacing. We started by helping local founders stand out on camera without sounding scripted.",
+    highlight: "Started Dec 2018",
     accent: "red",
     icon: Camera,
   },
   {
-    year: "2021–2022",
+    year: "2020–2021",
     step: "CHAPTER 02",
     title: "FROM SHOOTS TO FULL GROWTH ENGINES",
     subtitle: "Cracking Retention & YouTube Systems",
@@ -113,7 +115,7 @@ const originMilestones: JourneyMilestone[] = [
     icon: Video,
   },
   {
-    year: "2023",
+    year: "2022–2023",
     step: "CHAPTER 03",
     title: "DOCTOR AUTHORITY & CLINIC SCALE",
     subtitle: "Turning Expertise Into Patient Trust",
@@ -127,10 +129,10 @@ const originMilestones: JourneyMilestone[] = [
     year: "2024–NOW",
     step: "CHAPTER 04",
     title: "CREATIVE + PERFORMANCE POWERHOUSE",
-    subtitle: "120+ Brands & Doctors Nationwide",
+    subtitle: "500+ Clients Across India",
     description:
-      "Today, Motion Media operates as a tight, specialized crew uniting Creative Direction, Editing, Social Strategy, Videography, and Performance Meta Ads — engineered to turn attention into compounding revenue.",
-    highlight: "120+ Partners Served",
+      "Today, backed by 8+ years of craft and 5,000+ productions delivered, Motion Media unites Creative Direction, Editing, Social Strategy, Videography, and Meta Ads to turn attention into compounding revenue.",
+    highlight: "500+ Clients Served",
     accent: "blue",
     icon: Flame,
   },
@@ -157,10 +159,11 @@ const studioPillars = [
   },
 ];
 
-const AnimatedCounter: React.FC<{ value: number; suffix: string }> = ({
-  value,
-  suffix,
-}) => {
+const AnimatedCounter: React.FC<{
+  value: number;
+  suffix: string;
+  decimals?: number;
+}> = ({ value, suffix, decimals = 0 }) => {
   const ref = useRef<HTMLSpanElement | null>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
   const [display, setDisplay] = useState(0);
@@ -170,14 +173,18 @@ const AnimatedCounter: React.FC<{ value: number; suffix: string }> = ({
     const controls = animate(0, value, {
       duration: 1.5,
       ease: [0.22, 1, 0.36, 1],
-      onUpdate: (latest) => setDisplay(Math.round(latest)),
+      onUpdate: (latest) =>
+        setDisplay(decimals > 0 ? Number(latest.toFixed(decimals)) : Math.round(latest)),
     });
     return () => controls.stop();
-  }, [inView, value]);
+  }, [inView, value, decimals]);
+
+  const formatted =
+    decimals > 0 ? display.toFixed(decimals) : display.toLocaleString("en-IN");
 
   return (
     <span ref={ref} className="tabular-nums">
-      {display.toLocaleString("en-IN")}
+      {formatted}
       {suffix}
     </span>
   );
@@ -223,7 +230,7 @@ export const AboutPageClient: React.FC = () => {
                   </Link>
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EE1C25]/10 border border-[#EE1C25]/30 text-[11px] font-mono font-bold uppercase tracking-widest text-[#EE1C25]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#EE1C25] animate-pulse" />
-                    <span>ABOUT MOTION MEDIA • EST. 2020</span>
+                    <span>ABOUT MOTION MEDIA • EST. DEC 2018</span>
                   </div>
                 </div>
 
@@ -335,7 +342,11 @@ export const AboutPageClient: React.FC = () => {
                     </div>
 
                     <div className="font-bebas text-5xl sm:text-6xl text-white tracking-tight leading-none">
-                      <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+                      <AnimatedCounter
+                        value={stat.value}
+                        suffix={stat.suffix}
+                        decimals={stat.decimals}
+                      />
                     </div>
                     <h2 className="mt-2 font-bebas text-xl tracking-wider text-white uppercase">
                       {stat.label}
@@ -498,7 +509,7 @@ export const AboutPageClient: React.FC = () => {
                 <span className="text-[#EE1C25]">FULL-STACK STUDIO</span>
               </h2>
               <p className="mt-3 text-neutral-400 text-sm sm:text-base font-light max-w-2xl mx-auto">
-                Every frame we shoot today is backed by five years of experimentation, client wins, and relentless iteration.
+                Every frame we shoot today is backed by 8+ years of experimentation, client wins, and relentless iteration since December 2018.
               </p>
             </motion.div>
 
@@ -628,7 +639,7 @@ export const AboutPageClient: React.FC = () => {
                   {[
                     "Make clinical & founder expertise impossible to ignore online.",
                     "Replace forgettable templates with signature, film-grade brand identity.",
-                    "Empower 500+ Indian doctors and D2C brands to lead their category digitally.",
+                    "Empower 500+ clients and growing brands to lead their category digitally.",
                   ].map((point) => (
                     <li key={point} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-[#EE1C25] shrink-0 mt-0.5" />

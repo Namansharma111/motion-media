@@ -25,7 +25,7 @@ const motionProjects = [
         category: "YOUTUBE MANAGEMENT",
         categoryIcon: Video,
         metric: "10x Retention",
-        reach: "50M+ Views",
+        reach: "2.5 Cr+ Views",
         description:
             "End-to-end channel strategy, high-retention scripting, click-worthy thumbnails, SEO optimization, and consistent upload scaling.",
         image:
@@ -269,7 +269,7 @@ const GsapHorizontalScroll = ({ onOpenReel, onOpenBrief }) => {
                         </div>
 
                         <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-sans text-neutral-200">
-                            <span className="font-bold text-white">120M+</span>
+                            <span className="font-bold text-white">2.5 Cr+</span>
                             <span className="text-neutral-400 text-[10px]">Views</span>
                         </div>
                     </div>

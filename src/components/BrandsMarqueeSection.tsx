@@ -3,20 +3,6 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  Stethoscope,
-  Headphones,
-  Building2,
-  Sparkles,
-  Flame,
-  Play,
-  ShieldCheck,
-  Leaf,
-  Award,
-  Camera,
-  Mic,
-  Activity,
-} from "lucide-react";
 import { motion } from "framer-motion";
 import { fadeUpHeader } from "./revealMotion";
 
@@ -24,127 +10,136 @@ interface PartnerBrand {
   id: string;
   name: string;
   category: string;
-  monogram?: string;
-  icon?: React.ComponentType<{ className?: string }>;
-  tileClass: string;
-  iconColorClass: string;
+  logo: string;
+  cover?: boolean;
 }
 
 const rowOneBrands: PartnerBrand[] = [
   {
-    id: "apex-audio",
-    name: "Apex Audio Labs",
-    category: "Consumer Tech",
-    icon: Headphones,
-    tileClass: "bg-white border-white/80",
-    iconColorClass: "text-[#08090E]",
+    id: "rk-retina",
+    name: "RK Retina Eye Care",
+    category: "Healthcare · Indore",
+    logo: "/images/brand-logos/Dr sumeet logo.png",
   },
   {
-    id: "sharma-ortho",
-    name: "Sharma Ortho Clinic",
-    category: "Healthcare",
-    icon: Stethoscope,
-    tileClass: "bg-[#EE1C25] border-[#EE1C25]",
-    iconColorClass: "text-white",
+    id: "dr-trushaa",
+    name: "Dr. Trushaa Agrawal",
+    category: "Eye Health For You",
+    logo: "/images/brand-logos/DR trushaa .png",
   },
   {
-    id: "aura-botanics",
-    name: "Aura Botanics",
-    category: "D2C Skincare",
-    monogram: "AB",
-    tileClass: "bg-[#465199] border-[#5966B8]",
-    iconColorClass: "text-white",
+    id: "bone-care",
+    name: "Bone Care Clinic",
+    category: "Dr. Atul Agrawal",
+    logo: "/images/brand-logos/dr atul logo.jpg",
+    cover: true,
   },
   {
-    id: "urban-realty",
-    name: "Urban Realty",
-    category: "Real Estate",
-    icon: Building2,
-    tileClass: "bg-white border-white/80",
-    iconColorClass: "text-[#465199]",
+    id: "rajiv-dixit",
+    name: "Rajiv Dixit Ayurved",
+    category: "Multispeciality Ayurved",
+    logo: "/images/brand-logos/Rajiv Dixit Ayurveda.png",
   },
   {
-    id: "verma-skin",
-    name: "Verma Skin Studio",
-    category: "Dermatology",
-    icon: Sparkles,
-    tileClass: "bg-[#15192B] border-white/20",
-    iconColorClass: "text-[#EE1C25]",
+    id: "ca-amit-patel",
+    name: "CA Amit Patel",
+    category: "Tax & Finance Advisory",
+    logo: "/images/brand-logos/Taxupdateswithcaamit.jpg",
+    cover: true,
   },
   {
-    id: "pulse-fitness",
-    name: "Pulse Fitness",
-    category: "Lifestyle",
-    icon: Flame,
-    tileClass: "bg-[#EE1C25] border-[#EE1C25]",
-    iconColorClass: "text-white",
+    id: "design-cell",
+    name: "Design Cell, Indore",
+    category: "Ar. Himanshu Dudwadkar",
+    logo: "/images/brand-logos/Architecture life with Himashu and Shreya.jpg",
   },
   {
-    id: "studio-verve",
-    name: "Studio Verve",
-    category: "Creator Network",
-    icon: Play,
-    tileClass: "bg-white border-white/80",
-    iconColorClass: "text-[#EE1C25]",
+    id: "nutrimental",
+    name: "Nutrimental Innovations",
+    category: "Health & Nutrition",
+    logo: "/images/brand-logos/Nutrimental  innovations logo_3 (1).png",
+  },
+  {
+    id: "tedx",
+    name: "TEDx",
+    category: "Global Ideas Platform",
+    logo: "/images/brand-logos/tedx.jpg",
+  },
+  {
+    id: "humans-of-bombay",
+    name: "Humans of Bombay",
+    category: "Digital Storytelling",
+    logo: "/images/brand-logos/Humans of Bombay Minimal Logo.png",
+  },
+  {
+    id: "milaap",
+    name: "Milaap",
+    category: "Social Crowdfunding",
+    logo: "/images/brand-logos/Milaap Heart Logo.png",
   },
 ];
 
 const rowTwoBrands: PartnerBrand[] = [
   {
-    id: "nair-dental",
-    name: "Nair Dental Care",
-    category: "Implantology",
-    icon: ShieldCheck,
-    tileClass: "bg-white border-white/80",
-    iconColorClass: "text-[#465199]",
+    id: "corteva",
+    name: "Corteva Agriscience",
+    category: "Global Agriscience",
+    logo: "/images/brand-logos/LOG-Corteva_Logo-Corporate-Global-V1.jpg",
   },
   {
-    id: "neo-fuel",
-    name: "Neo-Fuel Energy",
-    category: "D2C Beverage",
-    monogram: "NF",
-    tileClass: "bg-[#EE1C25] border-[#EE1C25]",
-    iconColorClass: "text-white",
+    id: "dh-secheron",
+    name: "D&H Sécheron",
+    category: "Complete Welding Support",
+    logo: "/images/brand-logos/D&H Sécheron 60th Anniversary Logo.png",
   },
   {
-    id: "aero-horology",
-    name: "Aero Horology",
-    category: "Luxury Retail",
-    icon: Award,
-    tileClass: "bg-[#15192B] border-white/20",
-    iconColorClass: "text-white",
+    id: "dezy",
+    name: "Dezy Dental",
+    category: "Modern Dental Care",
+    logo: "/images/brand-logos/Dezy Purple Logo on White.png",
   },
   {
-    id: "medcore",
-    name: "MedCore Labs",
-    category: "Diagnostics",
-    icon: Activity,
-    tileClass: "bg-[#465199] border-[#5966B8]",
-    iconColorClass: "text-white",
+    id: "betul-oil",
+    name: "Betul Oil Refinery",
+    category: "From Farms to Homes",
+    logo: "/images/brand-logos/betul oil refinery Logo.png",
   },
   {
-    id: "vastra-atelier",
-    name: "Vastra Atelier",
-    category: "Fashion House",
-    icon: Camera,
-    tileClass: "bg-white border-white/80",
-    iconColorClass: "text-[#08090E]",
+    id: "maan-aluminium",
+    name: "Maan Aluminium Ltd",
+    category: "Industrial Manufacturing",
+    logo: "/images/brand-logos/maan_aluminium_limited_logo.jpg",
   },
   {
-    id: "kiran-eye",
-    name: "Kiran Eye Care",
-    category: "Healthcare",
-    icon: Leaf,
-    tileClass: "bg-[#465199] border-[#5966B8]",
-    iconColorClass: "text-white",
+    id: "footprints",
+    name: "Footprints Preschool",
+    category: "Preschool & Daycare",
+    logo: "/images/brand-logos/FOOTPRINTS PRESCOOL.jpg",
+    cover: true,
   },
   {
-    id: "founders-uncut",
-    name: "Founders Uncut",
-    category: "Podcast Studio",
-    icon: Mic,
-    tileClass: "bg-white border-white/80",
-    iconColorClass: "text-[#EE1C25]",
+    id: "cortland",
+    name: "Cortland International",
+    category: "Engineering Solutions",
+    logo: "/images/brand-logos/CortlandIntl_RGB (1).webp",
+  },
+  {
+    id: "tufnet",
+    name: "Tufnet",
+    category: "Industrial Products",
+    logo: "/images/brand-logos/Logo-TUFNET.avif",
+  },
+  {
+    id: "pickleball-united",
+    name: "Pickleball United",
+    category: "Sports & Community",
+    logo: "/images/brand-logos/pickleball united.avif",
+  },
+  {
+    id: "eye-health-en",
+    name: "Eye Health For You",
+    category: "YouTube Education",
+    logo: "/images/brand-logos/eye health for you english Logo.png",
   },
 ];
 
@@ -152,21 +147,21 @@ const rowOneLoop = [...rowOneBrands, ...rowOneBrands, ...rowOneBrands];
 const rowTwoLoop = [...rowTwoBrands, ...rowTwoBrands, ...rowTwoBrands];
 
 const BrandPill: React.FC<{ item: PartnerBrand }> = ({ item }) => {
-  const Icon = item.icon;
   return (
     <div className="group/pill flex items-center gap-3.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl bg-[#121626]/95 hover:bg-[#181D33] border border-white/10 hover:border-[#EE1C25]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors duration-200 shrink-0 cursor-default">
       <div
-        className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center shrink-0 shadow-sm ${item.tileClass}`}
+        className={`w-12 h-11 sm:w-14 sm:h-12 rounded-xl bg-white border border-white/80 overflow-hidden flex items-center justify-center shrink-0 shadow-sm ${
+          item.cover ? "p-0" : "p-1.5"
+        }`}
       >
-        {item.monogram ? (
-          <span
-            className={`font-bebas text-lg sm:text-xl tracking-wider leading-none ${item.iconColorClass}`}
-          >
-            {item.monogram}
-          </span>
-        ) : Icon ? (
-          <Icon className={`w-5 h-5 ${item.iconColorClass}`} />
-        ) : null}
+        <img
+          src={encodeURI(item.logo)}
+          alt={`${item.name} logo`}
+          loading="lazy"
+          className={`w-full h-full ${
+            item.cover ? "object-cover object-top" : "object-contain"
+          }`}
+        />
       </div>
 
       <div className="pr-1">
