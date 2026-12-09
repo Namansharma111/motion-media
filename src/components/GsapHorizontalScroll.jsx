@@ -28,8 +28,7 @@ const motionProjects = [
         reach: "2.5 Cr+ Views",
         description:
             "End-to-end channel strategy, high-retention scripting, click-worthy thumbnails, SEO optimization, and consistent upload scaling.",
-        image:
-            "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=85",
+        image: "/images/services/youtube1.png",
         tags: ["High Retention", "Channel Growth"],
         accentColor: "#EE1C25",
         hoverBorder: "hover:border-[#EE1C25]/80 hover:shadow-[0_0_25px_rgba(238,28,37,0.25)]",
@@ -46,8 +45,7 @@ const motionProjects = [
         reach: "Studio Grade",
         description:
             "Director-led cinema shoots, commercial films, product visuals, and precision sound design built for high-impact brand storytelling.",
-        image:
-            "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=85",
+        image: "/images/services/media-production.png",
         tags: ["4K Cinema Raw", "Director Led"],
         accentColor: "#465199",
         hoverBorder: "hover:border-[#465199]/80 hover:shadow-[0_0_25px_rgba(70,81,153,0.3)]",
@@ -64,8 +62,7 @@ const motionProjects = [
         reach: "Authority Reels",
         description:
             "Turning clinical and founder expertise into high-trust authority reels and storytelling content that drives direct inbound clients.",
-        image:
-            "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1200&q=85",
+        image: "/images/services/personal.png",
         tags: ["Authority Reels", "Inbound Trust"],
         accentColor: "#EE1C25",
         hoverBorder: "hover:border-[#EE1C25]/80 hover:shadow-[0_0_25px_rgba(238,28,37,0.25)]",
@@ -82,8 +79,7 @@ const motionProjects = [
         reach: "+280% Calls",
         description:
             "Local map ranking dominance, profile optimization, geo-tagged media updates, and review growth that boosts local calls and visits.",
-        image:
-            "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85",
+        image: "/images/services/gmp.png",
         tags: ["Top Map Pack", "Local Calls"],
         accentColor: "#465199",
         hoverBorder: "hover:border-[#465199]/80 hover:shadow-[0_0_25px_rgba(70,81,153,0.3)]",
@@ -100,8 +96,7 @@ const motionProjects = [
         reach: "Multi-Platform",
         description:
             "Complete social calendar planning, viral short-form editing, daily posting consistency, and audience growth across Instagram & LinkedIn.",
-        image:
-            "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=85",
+        image: "/images/services/social.png",
         tags: ["Viral Reels", "Daily Consistency"],
         accentColor: "#EE1C25",
         hoverBorder: "hover:border-[#EE1C25]/80 hover:shadow-[0_0_25px_rgba(238,28,37,0.25)]",
@@ -118,8 +113,7 @@ const motionProjects = [
         reach: "Scale Ready",
         description:
             "High-converting ad creatives, scroll-stopping hooks, audience testing, and performance campaigns engineered for profitable scale.",
-        image:
-            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85",
+        image: "/images/services/Meta.png",
         tags: ["High ROAS", "Lead Funnels"],
         accentColor: "#465199",
         hoverBorder: "hover:border-[#465199]/80 hover:shadow-[0_0_25px_rgba(70,81,153,0.3)]",

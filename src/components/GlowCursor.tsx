@@ -448,7 +448,59 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       depth: false,
       stencil: false,
     });
-    if (!container || !canvas || !gl || !gl.getExtension('EXT_color_buffer_float')) {
+    if (!container || !canvas || !gl) {
+      return undefined;
+    }
+
+    gl.getExtension('EXT_color_buffer_float');
+    gl.getExtension('EXT_color_buffer_half_float');
+    gl.getExtension('OES_texture_float_linear');
+    gl.getExtension('OES_texture_half_float_linear');
+
+    const supportFormat = (
+      internalFormat: number,
+      format: number,
+      type: number
+    ) => {
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, internalFormat, 4, 4, 0, format, type, null);
+      const fbo = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.framebufferTexture2D(
+        gl.FRAMEBUFFER,
+        gl.COLOR_ATTACHMENT0,
+        gl.TEXTURE_2D,
+        tex,
+        0
+      );
+      const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.deleteFramebuffer(fbo);
+      gl.deleteTexture(tex);
+      return ok;
+    };
+
+    const canRgba16f = supportFormat(gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT);
+    const canRg16f = supportFormat(gl.RG16F, gl.RG, gl.HALF_FLOAT);
+    const canR16f = supportFormat(gl.R16F, gl.RED, gl.HALF_FLOAT);
+
+    const texType = canRgba16f ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE;
+    const rgbaFormat = canRgba16f
+      ? { internalFormat: gl.RGBA16F, format: gl.RGBA }
+      : { internalFormat: gl.RGBA8, format: gl.RGBA };
+    const rgFormat = canRg16f
+      ? { internalFormat: gl.RG16F, format: gl.RG }
+      : rgbaFormat;
+    const rFormat = canR16f
+      ? { internalFormat: gl.R16F, format: gl.RED }
+      : rgbaFormat;
+
+    if (!canRgba16f && !supportFormat(gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE)) {
       return undefined;
     }
 
@@ -615,7 +667,7 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
         height,
         0,
         format,
-        gl.HALF_FLOAT,
+        texType,
         null
       );
       const fbo = gl.createFramebuffer();
@@ -719,8 +771,8 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
           createTarget(
             Math.max(1, bloomW),
             Math.max(1, bloomH),
-            gl.RGBA16F,
-            gl.RGBA,
+            rgbaFormat.internalFormat,
+            rgbaFormat.format,
             gl.LINEAR
           )
         );
@@ -728,12 +780,48 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
         bloomH >>= 1;
       }
       state.targets = {
-        velocity: createPair(simW, simH, gl.RG16F, gl.RG, gl.LINEAR),
-        dye: createPair(dyeW, dyeH, gl.RGBA16F, gl.RGBA, gl.LINEAR),
-        forward: createTarget(dyeW, dyeH, gl.RGBA16F, gl.RGBA, gl.LINEAR),
-        back: createTarget(dyeW, dyeH, gl.RGBA16F, gl.RGBA, gl.LINEAR),
-        pressure: createPair(simW, simH, gl.R16F, gl.RED, gl.NEAREST),
-        divergence: createTarget(simW, simH, gl.R16F, gl.RED, gl.NEAREST),
+        velocity: createPair(
+          simW,
+          simH,
+          rgFormat.internalFormat,
+          rgFormat.format,
+          gl.LINEAR
+        ),
+        dye: createPair(
+          dyeW,
+          dyeH,
+          rgbaFormat.internalFormat,
+          rgbaFormat.format,
+          gl.LINEAR
+        ),
+        forward: createTarget(
+          dyeW,
+          dyeH,
+          rgbaFormat.internalFormat,
+          rgbaFormat.format,
+          gl.LINEAR
+        ),
+        back: createTarget(
+          dyeW,
+          dyeH,
+          rgbaFormat.internalFormat,
+          rgbaFormat.format,
+          gl.LINEAR
+        ),
+        pressure: createPair(
+          simW,
+          simH,
+          rFormat.internalFormat,
+          rFormat.format,
+          gl.NEAREST
+        ),
+        divergence: createTarget(
+          simW,
+          simH,
+          rFormat.internalFormat,
+          rFormat.format,
+          gl.NEAREST
+        ),
         bloom,
       };
     };
@@ -1151,16 +1239,19 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       wake();
     };
 
-    const isSuppressed = (event: PointerEvent) => {
-      const target = event.target;
+    const isSuppressedTarget = (target: EventTarget | null) => {
       return (
         target instanceof Element &&
         Boolean(target.closest('[data-no-glow-cursor="true"]'))
       );
     };
 
-    const onPointerMove = (event: PointerEvent) => {
-      if (isSuppressed(event)) {
+    const updateFromCoords = (
+      clientX: number,
+      clientY: number,
+      target: EventTarget | null
+    ) => {
+      if (isSuppressedTarget(target)) {
         state.suppressed = true;
         if (state.pointer.inside || state.ready) {
           state.pointer.inside = false;
@@ -1175,8 +1266,8 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       state.suppressed = false;
 
       const rect = container.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
       const inside = x >= 0 && y >= 0 && x <= rect.width && y <= rect.height;
       if (!inside) {
         if (state.pointer.inside) {
@@ -1201,14 +1292,52 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       wake();
     };
 
+    const onPointerMove = (event: PointerEvent) => {
+      updateFromCoords(event.clientX, event.clientY, event.target);
+    };
+
     const onPointerDown = (event: PointerEvent) => {
       const s = settingsRef.current;
-      if (!s.clickBurst || !s.enabled || isSuppressed(event)) return;
+      if (!s.enabled || isSuppressedTarget(event.target)) return;
       const rect = container.getBoundingClientRect();
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
       if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
+      // Reset emitter to tap position on touch so swipes don't streak from previous tap
+      if (event.pointerType === 'touch') {
+        state.emitter.x = x;
+        state.emitter.y = y;
+        state.emitter.px = x;
+        state.emitter.py = y;
+        state.emitter.vx = 0;
+        state.emitter.vy = 0;
+        state.pointer.x = x;
+        state.pointer.y = y;
+        state.pointer.inside = true;
+        state.ready = true;
+      }
+      if (!s.clickBurst) return;
       state.bursts.push([x, y]);
+      wake();
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (!touch) return;
+      updateFromCoords(touch.clientX, touch.clientY, event.target);
+    };
+
+    const onPointerUp = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') {
+        state.pointer.inside = false;
+        state.ready = false;
+        wake();
+      }
+    };
+
+    const onTouchEnd = () => {
+      state.pointer.inside = false;
+      state.ready = false;
       wake();
     };
 
@@ -1238,6 +1367,11 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
     intersection.observe(container);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    window.addEventListener('pointerup', onPointerUp, { passive: true });
+    window.addEventListener('pointercancel', onTouchEnd, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', onTouchEnd, { passive: true });
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onVisibility);
     resize();
@@ -1250,6 +1384,11 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       intersection.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onTouchEnd);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('touchcancel', onTouchEnd);
       document.documentElement.removeEventListener(
         'pointerleave',
         onPointerLeave

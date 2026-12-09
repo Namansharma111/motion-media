@@ -916,6 +916,11 @@ const DitherVeil: React.FC<DitherVeilProps> = ({
       pointer.inside = false;
       wake();
     };
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') {
+        onLeave();
+      }
+    };
     const onDown = (e: PointerEvent) => {
       onMove(e);
       if (
@@ -930,6 +935,7 @@ const DitherVeil: React.FC<DitherVeilProps> = ({
     container.addEventListener('pointermove', onMove, { passive: true });
     container.addEventListener('pointerenter', onMove, { passive: true });
     container.addEventListener('pointerdown', onDown, { passive: true });
+    container.addEventListener('pointerup', onUp, { passive: true });
     container.addEventListener('pointerleave', onLeave, { passive: true });
     container.addEventListener('pointercancel', onLeave, { passive: true });
 
@@ -956,6 +962,7 @@ const DitherVeil: React.FC<DitherVeilProps> = ({
       container.removeEventListener('pointermove', onMove);
       container.removeEventListener('pointerenter', onMove);
       container.removeEventListener('pointerdown', onDown);
+      container.removeEventListener('pointerup', onUp);
       container.removeEventListener('pointerleave', onLeave);
       container.removeEventListener('pointercancel', onLeave);
       masks.forEach(destroyMask);
