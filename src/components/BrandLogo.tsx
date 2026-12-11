@@ -35,7 +35,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           <span className={`text-[10px] tracking-[0.25em] font-semibold uppercase -mt-1 ${
             darkText ? "text-neutral-500" : "text-neutral-400"
           }`}>
-            VIDEO & CREATIVE STUDIO
+            WE CREATE BRANDS
           </span>
         </div>
       )}

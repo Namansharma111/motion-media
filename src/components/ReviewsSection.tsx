@@ -41,12 +41,12 @@ const reviews: ReviewItem[] = [
       "The Motion Media team brings a thoughtful approach to healthcare content. They understand the importance of communicating eye-health information clearly and professionally. Their support with content ideas, video editing, thumbnails, and YouTube publishing has helped us maintain consistency across our digital platforms.",
   },
   {
-    id: "dr-atul-agrawal",
+    id: "dr-atul-gupta",
     brand: "BONE CARE CLINIC",
     brandTag: "Orthopedic Care",
     logo: "/images/brand-logos/dr atul logo.jpg",
     logoCover: true,
-    name: "Dr. Atul Agrawal",
+    name: "Dr. Atul Gupta",
     role: "Bone Care Clinic",
     rating: 5,
     review:

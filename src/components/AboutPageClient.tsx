@@ -228,7 +228,7 @@ export const AboutPageClient: React.FC = () => {
                     <ArrowLeft className="w-3.5 h-3.5 text-[#EE1C25]" />
                     <span>Back to Studio</span>
                   </Link>
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EE1C25]/10 border border-[#EE1C25]/30 text-[11px] font-mono font-bold uppercase tracking-widest text-[#EE1C25]">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/12 text-[11px] font-mono font-bold uppercase tracking-widest text-neutral-300">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#EE1C25] animate-pulse" />
                     <span>ABOUT MOTION MEDIA • EST. DEC 2018</span>
                   </div>
@@ -236,7 +236,9 @@ export const AboutPageClient: React.FC = () => {
 
                 <h1 className="font-bebas text-5xl sm:text-7xl lg:text-[82px] text-white uppercase tracking-tight leading-[0.92]">
                   TURNING STORIES INTO{" "}
-                  <span className="text-[#EE1C25]">MARKET AUTHORITY</span>
+                  <span className="bg-gradient-to-r from-[#8E9AF0] via-[#B4BDF8] to-[#6F7CE0] bg-clip-text text-transparent">
+                    MARKET AUTHORITY
+                  </span>
                 </h1>
 
                 <p className="mt-5 text-base sm:text-lg text-neutral-300 font-light leading-relaxed max-w-2xl">

@@ -30,7 +30,7 @@ const rowOneBrands: PartnerBrand[] = [
   {
     id: "bone-care",
     name: "Bone Care Clinic",
-    category: "Dr. Atul Agrawal",
+    category: "Dr. Atul Gupta",
     logo: "/images/brand-logos/dr atul logo.jpg",
     cover: true,
   },
