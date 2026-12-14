@@ -383,7 +383,7 @@ export const AboutPageClient: React.FC = () => {
                 <div className="relative rounded-3xl overflow-hidden bg-[#0E111B] border border-white/12 p-3 shadow-[0_25px_70px_-20px_rgba(0,0,0,0.85)]">
                   <div className="relative aspect-[4/4.6] rounded-2xl overflow-hidden bg-[#090B11]">
                     <img
-                      src="https://wallpapers.com/images/hd/professional-profile-pictures-1168-x-1164-394dus1go9limvka.jpg"
+                      src={encodeURI("/images/teams/Abhishek Vastri Founder.png")}
                       alt="Abhishek Vastri — Founder & Creative Director of Motion Media"
                       className="w-full h-full object-cover object-top"
                     />

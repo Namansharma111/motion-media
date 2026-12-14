@@ -25,26 +25,23 @@ const crewMembers: CrewMember[] = [
     num: "01",
     name: "ABHISHEK",
     role: "Founder",
-    image:
-      "https://wallpapers.com/images/hd/professional-profile-pictures-1168-x-1164-394dus1go9limvka.jpg",
+    image: "/images/teams/Abhishek Vastri Founder.png",
     accentColor: "#EE1C25",
   },
   {
     id: "muskan",
     num: "02",
     name: "MUSKAN",
-    role: "Social Media Manager",
-    image:
-      "https://t3.ftcdn.net/jpg/03/35/96/54/360_F_335965460_jFVoz8cEmx6G9GvpxOsrW4dgaYI858he.jpg",
+    role: "Social Media Strategist",
+    image: "/images/teams/Muskan Nagar Social media Strategist.png",
     accentColor: "#465199",
   },
   {
     id: "sourabh",
     num: "03",
     name: "SOURABH",
-    role: "Editor",
-    image:
-      "https://img.magnific.com/free-photo/portrait-fashionable-boy-against-yellow-background_23-2148184835.jpg?semt=ais_hybrid&w=740&q=80",
+    role: "Video Editor",
+    image: "/images/teams/Sourabh Parmar video Editor.png",
     accentColor: "#EE1C25",
   },
   {
@@ -61,8 +58,7 @@ const crewMembers: CrewMember[] = [
     num: "05",
     name: "AMIT",
     role: "Videographer",
-    image:
-      "https://cdn-useast1.kapwing.com/static/templates/clubhouse-colored-background-profile-picture-maker-regular-c5d60273.webp",
+    image: "/images/teams/amit verma videographer.png",
     accentColor: "#EE1C25",
   },
 ];
@@ -142,7 +138,7 @@ const OrbitMemberNode: React.FC<OrbitMemberNodeProps> = ({
           }}
         >
           <img
-            src={member.image}
+            src={encodeURI(member.image)}
             alt={`${member.name} — ${member.role}`}
             draggable={false}
             className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300 pointer-events-none"
