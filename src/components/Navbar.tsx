@@ -28,8 +28,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenBrief,
 }) => {
   const pathname = usePathname();
-  const isHome = pathname === "/";
-  const isAbout = pathname === "/about";
+  const isHome = pathname === "/" || pathname === "";
+  const isAbout = pathname?.startsWith("/about") ?? false;
 
   const [scrolled, setScrolled] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -142,7 +142,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     }
 
     // Navigate via Next.js Link when targeting another route (e.g. /about or back to / from /about)
-    if (!isHome || item.href === "/about") {
+    if (!isHome || item.href.startsWith("/about")) {
       setMobileMenuOpen(false);
       return;
     }
